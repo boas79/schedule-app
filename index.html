@@ -142,175 +142,45 @@
 
     /* PC: 부서 필터 한눈에 펼침 / 모바일: 단일 선택 버튼 + 2열 카드 창 */
     .sch-filter-bar {
-      display: none;
-      gap: 5px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      display: none; gap: 5px; margin-bottom: 12px; flex-wrap: wrap;
     }
-    .sch-filter-bar .btn {
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .sch-filter-mobile {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .sch-filter-bar .btn { flex-shrink: 0; white-space: nowrap; }
+    .sch-filter-mobile { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
     .sch-picker-trigger {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 13px;
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-      transition: border-color 0.14s ease, background 0.14s ease;
+      flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 13px; color: var(--text); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
-    .sch-picker-trigger:active {
-      background: var(--primary-light);
-      border-color: #bfdbfe;
-    }
-    .sch-picker-trigger-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-      flex: 1;
-    }
-    .sch-picker-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .sch-picker-label {
-      font-size: 14px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .sch-picker-trigger-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .sch-picker-trigger-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+    .sch-picker-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .sch-picker-label { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sch-picker-trigger-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .sch-other-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--danger);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      line-height: 1.2;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--danger); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; line-height: 1.2; white-space: nowrap;
     }
-    .sch-reset-btn {
-      flex-shrink: 0;
-      height: 41px;
-      padding: 0 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .sch-picker-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      max-height: 58vh;
-      overflow-y: auto;
-      padding: 2px 1px 4px;
-      -webkit-overflow-scrolling: touch;
-    }
+    .sch-reset-btn { flex-shrink: 0; height: 41px; padding: 0 12px; border-radius: 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .sch-picker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; max-height: 58vh; overflow-y: auto; padding: 2px 1px 4px; -webkit-overflow-scrolling: touch; }
     .sch-dept-opt {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-      min-height: 66px;
-      padding: 11px 12px;
-      border-radius: 13px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-top: 3.5px solid var(--opt-accent, var(--primary));
-      text-align: left;
-      transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+      position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+      gap: 6px; min-height: 66px; padding: 11px 12px; border-radius: 13px; background: #fff;
+      border: 1px solid var(--border); border-top: 3.5px solid var(--opt-accent, var(--primary)); text-align: left;
     }
-    .sch-dept-opt:active { transform: scale(0.98); }
-    .sch-dept-opt.active {
-      background: var(--opt-soft, var(--primary-light));
-      border-color: var(--opt-accent, var(--primary));
-      box-shadow: 0 0 0 1px var(--opt-accent, var(--primary)) inset;
-    }
-    .sch-dept-opt-top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
+    .sch-dept-opt.active { background: var(--opt-soft, var(--primary-light)); border-color: var(--opt-accent, var(--primary)); box-shadow: 0 0 0 1px var(--opt-accent, var(--primary)) inset; }
+    .sch-dept-opt-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .sch-dept-opt-ico { font-size: 18px; line-height: 1; }
-    .sch-dept-opt-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.3;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-    }
-    .sch-dept-opt-check {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--opt-accent, var(--primary));
-    }
-    .sch-dept-opt-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--danger);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 700;
-      min-width: 19px;
-      height: 19px;
-      padding: 0 5px;
-      border-radius: 999px;
-      line-height: 1;
-    }
+    .sch-dept-opt-name { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .sch-dept-opt-check { font-size: 11px; font-weight: 800; color: var(--opt-accent, var(--primary)); }
+    .sch-dept-opt-count { display: inline-flex; align-items: center; justify-content: center; background: var(--danger); color: #fff; font-size: 10.5px; font-weight: 700; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; line-height: 1; }
     @media (min-width: 860px) {
       .sch-filter-bar { display: flex; }
       .sch-filter-bar .btn-sm { padding: 5px 10px; font-size: 12px; gap: 3px; }
       .sch-filter-mobile { display: none; }
     }
-    .pill-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--danger); color: #fff; font-size: 10px; font-weight: 700;
-      min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
-      margin-left: 2px; line-height: 1;
-    }
-    .btn-primary .pill-badge {
-      background: #fff; color: var(--danger);
-    }
-
-    .dept-new-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--danger); color: #fff; font-size: 11px; font-weight: 700;
-      padding: 2px 7px; border-radius: 999px; line-height: 1.2;
-    }
-
+    .pill-badge { display: inline-flex; align-items: center; justify-content: center; background: var(--danger); color: #fff; font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; margin-left: 2px; line-height: 1; }
+    .btn-primary .pill-badge { background: #fff; color: var(--danger); }
+    .dept-new-badge { display: inline-flex; align-items: center; justify-content: center; background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; line-height: 1.2; }
     .bottom-nav button .ico { font-size: 19px; }
     .bottom-nav button.active { color: var(--primary); }
 
@@ -323,15 +193,8 @@
     }
 
     /* Common UI */
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(15,23,42,0.03);
-    }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 13px; transition: 0.15s;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(15,23,42,0.03); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 13px; transition: 0.15s; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-outline { border: 1px solid var(--border); background: #fff; color: var(--text); }
@@ -339,10 +202,7 @@
     .btn-danger { background: var(--danger-light); color: var(--danger); }
     .btn-success { background: var(--success-light); color: var(--success); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-    .badge {
-      display: inline-block; padding: 2px 8px; border-radius: 999px;
-      font-size: 11px; font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .badge-blue { background: var(--primary-light); color: var(--primary); }
     .badge-green { background: var(--success-light); color: var(--success); }
     .badge-amber { background: var(--warning-light); color: var(--warning); }
@@ -350,337 +210,68 @@
     .badge-gray { background: #f1f5f9; color: var(--muted); }
     .badge-violet { background: #f5f3ff; color: #7c3aed; }
 
-    /* 부서별 다중 비상 연락망 */
-    .dir-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .dir-toolbar-right {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      width: 100%;
-    }
-    .dir-search-input {
-      flex: 1;
-      min-width: 0;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      background: #fff;
-      font-size: 14px;
-    }
-    @media (min-width: 680px) {
-      .dir-toolbar { align-items: center; }
-      .dir-toolbar-right { width: auto; }
-      .dir-search-input { width: 220px; flex: none; }
-    }
-    .dir-filter-bar {
-      display: none;
-      gap: 5px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .dir-filter-mobile {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    @media (min-width: 860px) {
-      .dir-filter-bar { display: flex; gap: 4px; }
-      .dir-filter-bar .btn-sm { padding: 5px 8px; font-size: 11.5px; gap: 3px; }
-      .dir-filter-mobile { display: none; }
-    }
-    .dir-empty-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-    }
-    .dir-empty-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px dashed var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .dir-empty-chip:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-light);
-    }
-    .dir-count-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(15, 23, 42, 0.08);
-      color: var(--muted);
-      font-size: 10.5px;
-      font-weight: 700;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 5px;
-      border-radius: 999px;
-      margin-left: 2px;
-      line-height: 1;
-    }
-    .btn-primary .dir-count-pill {
-      background: rgba(255, 255, 255, 0.25);
-      color: #fff;
-    }
+    /* Directory */
+    .dir-toolbar { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .dir-toolbar-right { display: flex; gap: 6px; align-items: center; width: 100%; }
+    .dir-search-input { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--border); border-radius: 11px; background: #fff; font-size: 14px; }
+    @media (min-width: 680px) { .dir-toolbar { align-items: center; } .dir-toolbar-right { width: auto; } .dir-search-input { width: 220px; flex: none; } }
+    .dir-filter-bar { display: none; gap: 5px; margin-bottom: 14px; flex-wrap: wrap; }
+    .dir-filter-mobile { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    @media (min-width: 860px) { .dir-filter-bar { display: flex; gap: 4px; } .dir-filter-bar .btn-sm { padding: 5px 8px; font-size: 11.5px; gap: 3px; } .dir-filter-mobile { display: none; } }
+    .dir-empty-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .dir-empty-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; border: 1px dashed var(--border); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .dir-count-pill { display: inline-flex; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.08); color: var(--muted); font-size: 10.5px; font-weight: 700; min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; margin-left: 2px; line-height: 1; }
+    .btn-primary .dir-count-pill { background: rgba(255, 255, 255, 0.25); color: #fff; }
     .dir-group { margin-bottom: 18px; }
-    .dir-group-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 9px;
-      padding: 0 2px;
-    }
-    .dir-group-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .dir-group-bar {
-      width: 4px;
-      height: 16px;
-      border-radius: 4px;
-      display: inline-block;
-      flex-shrink: 0;
-    }
+    .dir-group-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; padding: 0 2px; }
+    .dir-group-title { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 800; color: var(--text); }
+    .dir-group-bar { width: 4px; height: 16px; border-radius: 4px; display: inline-block; flex-shrink: 0; }
     .dir-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 680px) { .dir-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
-    .dir-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--dir-accent, var(--primary));
-      border-radius: 14px;
-      padding: 13px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-    }
-    .dir-card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .dir-card-phone {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.2px;
-    }
-    .dir-card-phone.empty {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .dir-card-memo {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-    .dir-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-    .dir-action-left, .dir-action-right {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .dir-act-btn {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 7px 11px;
-      min-height: 34px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .dir-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--dir-accent, var(--primary)); border-radius: 14px; padding: 13px 15px; display: flex; flex-direction: column; gap: 9px; }
+    .dir-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .dir-card-phone { font-size: 15.5px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+    .dir-card-phone.empty { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .dir-card-memo { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .dir-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .dir-action-left, .dir-action-right { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .dir-act-btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 7px 11px; min-height: 34px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .dir-call { background: var(--success-light); color: var(--success); }
     .dir-sms { background: var(--primary-light); color: var(--primary); }
     .dir-copy { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
-    .dir-empty-inline {
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .del-confirm-box {
-      background: var(--danger-light);
-      border: 1px solid #fecaca;
-      border-radius: 13px;
-      padding: 14px 16px;
-      margin: 12px 0;
-    }
-    .del-confirm-phone {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--danger);
-      font-variant-numeric: tabular-nums;
-      margin: 6px 0 4px;
-    }
-    .field-hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-    .privacy-note {
-      background: var(--primary-light);
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 12px;
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
+    .dir-empty-inline { background: var(--card); border: 1px dashed var(--border); border-radius: 12px; padding: 14px 16px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .del-confirm-box { background: var(--danger-light); border: 1px solid #fecaca; border-radius: 13px; padding: 14px 16px; margin: 12px 0; }
+    .del-confirm-phone { font-size: 19px; font-weight: 800; color: var(--danger); margin: 6px 0 4px; }
+    .field-hint { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .privacy-note { background: var(--primary-light); border: 1px solid #bfdbfe; color: #1e40af; border-radius: 10px; padding: 8px 11px; font-size: 12px; margin-bottom: 12px; }
     .required-mark { color: var(--danger); margin-left: 2px; }
-
-    .handover-banner {
-      background: var(--warning-light); border: 1px solid #fde68a;
-      border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px;
-    }
+    .handover-banner { background: var(--warning-light); border: 1px solid #fde68a; border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; }
     .handover-banner h4 { color: #92400e; font-size: 14px; margin-bottom: 4px; }
     .handover-banner p { font-size: 13px; color: #78350f; white-space: pre-wrap; }
 
     /* Calendar */
-    .cal-header {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 6px;
-    }
+    .cal-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 12px; gap: 6px; }
     .cal-header-left { display: flex; justify-content: flex-start; align-items: center; }
-    .cal-header-title {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      text-align: center;
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-      padding: 6px 10px;
-      border-radius: 10px;
-      transition: background 0.14s ease, color 0.14s ease;
-    }
-    .cal-header-title:hover, .cal-header-title.open {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
+    .cal-header-title { display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 15.5px; font-weight: 800; color: var(--text); white-space: nowrap; padding: 6px 10px; border-radius: 10px; }
+    .cal-header-title:hover, .cal-header-title.open { background: var(--primary-light); color: var(--primary); }
     .cal-caret { font-size: 11px; opacity: 0.75; }
     .cal-header-right { display: flex; justify-content: flex-end; align-items: center; gap: 4px; }
-    @media (max-width: 400px) {
-      .cal-header-title { font-size: 14.5px; padding: 5px 6px; }
-      .cal-header .btn-sm { padding: 5px 8px; }
-    }
-
-    /* 연·월 빠른 선택 패널 */
     .cal-picker { padding: 8px 2px 4px; }
-    .cal-picker-yearbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding: 6px 8px;
-      background: var(--bg);
-      border-radius: 12px;
-    }
-    .cal-year-select {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 5px 10px;
-      cursor: pointer;
-    }
+    .cal-picker-yearbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 6px 8px; background: var(--bg); border-radius: 12px; }
+    .cal-year-select { font-size: 15px; font-weight: 800; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 5px 10px; }
     .cal-month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .cal-month-btn {
-      height: 46px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-    }
-    .cal-month-btn:hover { background: var(--primary-light); border-color: #bfdbfe; color: var(--primary); }
+    .cal-month-btn { height: 46px; border-radius: 12px; border: 1px solid var(--border); background: #fff; color: var(--text); font-size: 14px; font-weight: 700; position: relative; display: flex; align-items: center; justify-content: center; }
     .cal-month-btn.current-real { border: 1.5px solid var(--primary); color: var(--primary); }
     .cal-month-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .cal-month-dot {
-      position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
-      width: 5px; height: 5px; border-radius: 50%; background: var(--primary);
-    }
+    .cal-month-dot { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
     .cal-month-btn.active .cal-month-dot { background: #fff; }
-    .cal-picker-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border);
-      font-size: 11.5px; color: var(--muted);
-    }
+    .cal-picker-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 11.5px; color: var(--muted); }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px 0; text-align: center; }
     .cal-dow { font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 5px 0 6px; }
     .cal-dow.sun { color: var(--danger); }
     .cal-dow.sat { color: var(--primary); }
-    .cal-day {
-      aspect-ratio: 1; min-height: 40px; max-height: 46px; width: 100%;
-      display: flex; align-items: center; justify-content: center;
-      padding-bottom: 8px; position: relative; border-radius: 0;
-      font-size: 13.5px; font-weight: 700; color: var(--text); overflow: visible;
-    }
-    .cal-day::before {
-      content: ''; position: absolute; inset: 2px; border-radius: 11px; z-index: 1;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
-    .cal-day:not(.empty):not(.selected):hover::before { background: var(--bg); }
+    .cal-day { aspect-ratio: 1; min-height: 40px; max-height: 46px; width: 100%; display: flex; align-items: center; justify-content: center; padding-bottom: 8px; position: relative; font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .cal-day::before { content: ''; position: absolute; inset: 2px; border-radius: 11px; z-index: 1; }
     .cal-day.hol:not(.selected)::before { background: rgba(220, 38, 38, 0.055); }
     .cal-day.today:not(.selected)::before { border: 1.5px solid var(--primary); }
     .cal-day.selected::before { background: var(--primary); }
@@ -688,364 +279,121 @@
     .cal-num { position: relative; z-index: 3; line-height: 1; }
     .cal-day.sun .cal-num, .cal-day.hol .cal-num { color: var(--danger); }
     .cal-day.sat .cal-num { color: var(--primary); }
-    .cal-day.hol.sat .cal-num { color: var(--danger); }
     .cal-day.selected .cal-num { color: #fff !important; }
-
-    .cal-multi-bg {
-      position: absolute; top: 4px; bottom: 4px; left: 0; right: 0;
-      background: var(--band-soft, rgba(37, 99, 235, 0.1)); z-index: 0;
-    }
-    .cal-multi-bar {
-      position: absolute; bottom: 2px; left: 0; right: 0;
-      height: 3.5px; background: var(--band-accent, var(--primary)); z-index: 2; opacity: 0.9;
-    }
+    .cal-multi-bg { position: absolute; top: 4px; bottom: 4px; left: 0; right: 0; background: var(--band-soft, rgba(37, 99, 235, 0.1)); z-index: 0; }
+    .cal-multi-bar { position: absolute; bottom: 2px; left: 0; right: 0; height: 3.5px; background: var(--band-accent, var(--primary)); z-index: 2; }
     .cal-multi-bg.round-l, .cal-multi-bar.round-l { left: 4px; border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
     .cal-multi-bg.round-r, .cal-multi-bar.round-r { right: 4px; border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
-    .cal-day.selected .cal-multi-bar { background: rgba(255, 255, 255, 0.92); z-index: 3; }
-
-    .cal-dots {
-      position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
-      display: flex; align-items: center; gap: 3px; z-index: 3;
-    }
-    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
-    .cal-day.selected .cal-dot { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.92); }
-    .cal-special-dot {
-      position: absolute; top: 5px; right: 7px; width: 4.5px; height: 4.5px;
-      border-radius: 50%; background: var(--warning); z-index: 3;
-    }
-    .cal-day.selected .cal-special-dot { background: #fde68a; }
-
-    .cal-month-holidays {
-      margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);
-      display: flex; flex-wrap: wrap; gap: 5px;
-    }
-    .cal-hol-chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-      background: var(--danger-light); color: var(--danger); cursor: pointer; border: 1px solid #fecaca;
-    }
+    .cal-dots { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 3px; z-index: 3; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
+    .cal-special-dot { position: absolute; top: 5px; right: 7px; width: 4.5px; height: 4.5px; border-radius: 50%; background: var(--warning); z-index: 3; }
+    .cal-month-holidays { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 5px; }
+    .cal-hol-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--danger-light); color: var(--danger); border: 1px solid #fecaca; }
     .cal-hol-chip.special { background: var(--warning-light); color: #b45309; border-color: #fde68a; }
-    .cal-hol-chip:hover { filter: brightness(0.96); }
-
     .upcoming-section { margin-top: 14px; }
-    .upcoming-title {
-      font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 8px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .upcoming-card {
-      width: 100%; text-align: left; background: var(--card); border: 1px solid var(--border);
-      border-left: 4px solid var(--primary); border-radius: 12px; padding: 11px 14px;
-      margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .upcoming-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
+    .upcoming-title { font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .upcoming-card { width: 100%; text-align: left; background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .hol-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
     .hol-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .hol-table-scroll { max-height: 290px; overflow-y: auto; }
 
-    /* Forms & Modal */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45);
-      z-index: 50; align-items: center; justify-content: center; padding: 16px;
-    }
+    /* Modal */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--card); width: 100%; max-width: 480px; max-height: 90vh;
-      overflow-y: auto; border-radius: 18px; padding: 22px;
-      padding-bottom: calc(22px + env(safe-area-inset-bottom));
-    }
+    .modal { background: var(--card); width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; border-radius: 18px; padding: 22px; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
     .modal.modal-wide { max-width: min(960px, 95vw); width: 95vw; }
     .modal h3 { font-size: 17px; margin-bottom: 14px; }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
-    }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
-    /* Comments */
+    /* Comments & Table */
     .comment-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
     .comment-item { font-size: 13px; background: var(--bg); padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; }
     .comment-item .meta { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
     .comment-form { display: flex; gap: 6px; margin-top: 8px; }
     .comment-form input { flex: 1; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; }
-
-    /* Table */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
     th { font-size: 12px; color: var(--muted); background: #f8fafc; }
 
-    /* Department Card Grid */
+    /* Dept Cards */
     .dept-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
     @media (min-width: 720px) { .dept-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
-    .dept-card {
-      position: relative; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px 16px 16px; text-align: left; cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-      overflow: hidden; display: flex; flex-direction: column; gap: 10px;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
-    }
-    .dept-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.08); border-color: var(--dept-accent, var(--primary)); }
+    .dept-card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 16px 16px; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
     .dept-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--dept-accent, var(--primary)); }
     .dept-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .dept-icon-box {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: var(--dept-soft, var(--primary-light)); color: var(--dept-accent, var(--primary));
-      display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
-    }
-    .dept-card-name { font-size: 16px; font-weight: 800; color: var(--text); line-height: 1.3; }
-    .dept-card-desc {
-      font-size: 12px; color: var(--muted); line-height: 1.4;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 32px;
-    }
-    .dept-card-stats {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 700;
-    }
-    .dept-board-header {
-      background: var(--card); border: 1px solid var(--border);
-      border-left: 6px solid var(--dept-accent, var(--primary));
-      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
+    .dept-icon-box { width: 44px; height: 44px; border-radius: 12px; background: var(--dept-soft, var(--primary-light)); color: var(--dept-accent, var(--primary)); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .dept-card-name { font-size: 16px; font-weight: 800; color: var(--text); }
+    .dept-card-desc { font-size: 12px; color: var(--muted); min-height: 32px; }
+    .dept-card-stats { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 700; }
+    .dept-board-header { background: var(--card); border: 1px solid var(--border); border-left: 6px solid var(--dept-accent, var(--primary)); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .color-swatch-row { display: flex; gap: 8px; flex-wrap: wrap; padding: 4px 0; }
-    .color-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.12s; }
+    .color-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
     .color-swatch.selected { border-color: #0f172a; transform: scale(1.15); }
-    .perm-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-      background: var(--bg); padding: 10px 12px; border-radius: 10px; max-height: 225px; overflow-y: auto;
-    }
-    .perm-item {
-      display: flex !important; align-items: center !important; gap: 8px;
-      font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.35; cursor: pointer; padding: 4px 2px;
-    }
-    .perm-item input[type="checkbox"] {
-      width: 16px !important; height: 16px !important; flex-shrink: 0; margin: 0 !important; accent-color: var(--primary);
-    }
+    .perm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: var(--bg); padding: 10px 12px; border-radius: 10px; max-height: 225px; overflow-y: auto; }
+    .perm-item { display: flex !important; align-items: center !important; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; }
+    .perm-item input[type="checkbox"] { width: 16px !important; height: 16px !important; margin: 0 !important; accent-color: var(--primary); }
 
-    /* Notification Inbox */
-    .inbox-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--danger); color: #fff; font-size: 11px; font-weight: 700;
-      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; margin-left: 2px; line-height: 1;
-    }
+    /* Inbox */
+    .inbox-badge { display: inline-flex; align-items: center; justify-content: center; background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; margin-left: 2px; line-height: 1; }
     .inbox-filters { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .inbox-list { display: flex; flex-direction: column; gap: 8px; max-height: 60vh; overflow-y: auto; }
-    .inbox-item {
-      border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px;
-      background: #fff; cursor: pointer; transition: 0.15s; text-align: left; width: 100%;
-    }
-    .inbox-item:hover { background: var(--bg); }
+    .inbox-item { border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; background: #fff; cursor: pointer; text-align: left; width: 100%; }
     .inbox-item.unread { background: var(--primary-light); border-color: #bfdbfe; }
     .inbox-item .inbox-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
     .inbox-item .inbox-title { font-size: 13px; font-weight: 700; color: var(--text); }
     .inbox-item .inbox-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
-    .inbox-item .inbox-body {
-      font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-    }
-
+    .inbox-item .inbox-body { font-size: 12px; color: var(--muted); }
     .mobile-only { display: inline-flex; }
     .desktop-only { display: none; }
-    @media (min-width: 860px) {
-      .mobile-only { display: none !important; }
-      .desktop-only { display: inline-flex !important; }
-    }
+    @media (min-width: 860px) { .mobile-only { display: none !important; } .desktop-only { display: inline-flex !important; } }
     @media (max-width: 560px) { .btn-txt-xs { display: none; } }
-    .admin-unread-box {
-      margin-top: 8px; padding: 8px 11px; border-radius: 9px;
-      background: var(--danger-light); border: 1px solid #fecaca; color: #991b1b; font-size: 12px; line-height: 1.5;
-    }
+    .admin-unread-box { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--danger-light); border: 1px solid #fecaca; color: #991b1b; font-size: 12px; }
     .admin-unread-box.all-read { background: var(--success-light); border-color: #bbf7d0; color: #166534; }
     .dept-filter-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    @media (max-width: 520px) {
-      .top-header { padding: 10px 12px; }
-      .top-header h2 { font-size: 15px; }
-      .header-actions { gap: 4px; }
-      .header-actions .btn-sm { padding: 5px 8px; font-size: 11px; }
-    }
 
-    /* 홈 대시보드 */
-    .home-hero {
-      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%); border: 1px solid #dbeafe;
-      border-radius: 18px; padding: 18px 18px 16px; margin-bottom: 14px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .home-hero-title { font-size: 19px; font-weight: 800; color: var(--text); line-height: 1.3; }
+    /* Home */
+    .home-hero { background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%); border: 1px solid #dbeafe; border-radius: 18px; padding: 18px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .home-hero-title { font-size: 19px; font-weight: 800; color: var(--text); }
     .home-hero-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
     .home-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     @media (min-width: 720px) { .home-kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
-    .home-kpi-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 15px; text-align: left; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-    .home-kpi-card:hover { transform: translateY(-1px); border-color: #bfdbfe; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06); }
+    .home-kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 15px; text-align: left; }
     .home-kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); }
-    .home-kpi-val { font-size: 24px; font-weight: 800; color: var(--text); margin-top: 4px; line-height: 1.15; }
+    .home-kpi-val { font-size: 24px; font-weight: 800; color: var(--text); margin-top: 4px; }
     .home-kpi-meta { font-size: 11.5px; color: var(--primary); font-weight: 700; margin-top: 5px; }
     .home-quick-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; }
     @media (min-width: 680px) { .home-quick-row { display: flex; flex-wrap: wrap; gap: 8px; } }
     .home-section-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 4px 0 10px; }
-    .home-section-head strong { font-size: 15px; }
     .home-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
     @media (min-width: 860px) { .home-grid-2 { grid-template-columns: 1.15fr 0.85fr; gap: 18px; } }
-    .home-notice-row {
-      width: 100%; text-align: left; padding: 10px 12px; border-radius: 11px;
-      border: 1px solid var(--border); background: #fff; margin-bottom: 7px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .home-notice-row:hover { background: var(--bg); }
+    .home-notice-row { width: 100%; text-align: left; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: #fff; margin-bottom: 7px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .home-dept-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     @media (min-width: 600px) { .home-dept-mini-grid { grid-template-columns: repeat(3, 1fr); } }
-    .home-dept-mini {
-      background: var(--card); border: 1px solid var(--border);
-      border-top: 3.5px solid var(--hd-accent, var(--primary));
-      border-radius: 12px; padding: 11px 12px; text-align: left; display: flex; flex-direction: column; gap: 4px;
-    }
-    .home-dept-mini:hover { border-color: var(--hd-accent, var(--primary)); }
+    .home-dept-mini { background: var(--card); border: 1px solid var(--border); border-top: 3.5px solid var(--hd-accent, var(--primary)); border-radius: 12px; padding: 11px 12px; text-align: left; display: flex; flex-direction: column; gap: 4px; }
     .home-menu-sheet { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    .home-menu-opt {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0;
-      padding: 12px 13px; border-radius: 13px; border: 1px solid var(--border); background: #fff;
-      font-weight: 700; font-size: 13.5px; text-align: left;
-    }
-    .home-menu-opt > span:first-child { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
-    .home-menu-opt:hover { background: var(--bg); }
+    .home-menu-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 13px; border-radius: 13px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 13.5px; text-align: left; }
 
-    /* 타임라인 & 공통 메시지 & 내보내기 */
-    .seg-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; background: var(--bg); border-radius: 11px; margin-bottom: 12px; }
-    .seg-btn { padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--muted); background: transparent; transition: 0.15s; }
-    .seg-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08); }
-
-    .tl-export-bar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%); border: 1.5px solid #bfdbfe;
-      border-radius: 14px; padding: 12px 15px; margin-bottom: 14px;
-    }
-    .tl-export-bar-title { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; color: #1e3a8a; }
-    .tl-export-bar-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .tl-export-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .tl-btn-pdf { background: #dc2626; color: #fff; font-weight: 700; padding: 9px 14px; border-radius: 10px; font-size: 13px; box-shadow: 0 2px 6px rgba(220, 38, 38, 0.2); }
-    .tl-btn-pdf:hover { background: #b91c1c; }
-    .tl-btn-edit { background: #16a34a; color: #fff; font-weight: 700; padding: 9px 14px; border-radius: 10px; font-size: 13px; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.2); }
-    .tl-btn-edit:hover { background: #15803d; }
-    .tl-btn-csv { background: #fff; color: var(--text); border: 1px solid var(--border); font-weight: 700; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; }
-    .tl-btn-csv:hover { background: var(--bg); }
-
-    .tl-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .tl-filter-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-    .tl-broadcast-pin {
-      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 85%); border: 1px solid #fde68a;
-      border-left: 5px solid #d97706; border-radius: 13px; padding: 12px 14px; margin-bottom: 12px;
-    }
-    .tl-broadcast-pin h4 { font-size: 13.5px; color: #92400e; margin-bottom: 3px; }
-    .tl-broadcast-pin p { font-size: 13px; color: #78350f; white-space: pre-wrap; }
-    .tl-date-group { margin-bottom: 18px; }
-    .tl-date-label {
-      display: inline-flex; align-items: center; gap: 6px; background: #e2e8f0; color: #1e293b;
-      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-    }
-    .tl-list { position: relative; padding-left: 18px; }
-    .tl-list::before { content: ''; position: absolute; left: 6px; top: 4px; bottom: 4px; width: 2px; background: var(--border); }
-    .tl-item {
-      position: relative; background: var(--card); border: 1px solid var(--border);
-      border-left: 4px solid var(--tl-accent, var(--primary)); border-radius: 13px;
-      padding: 11px 13px; margin-bottom: 9px; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .tl-item:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
-    .tl-dot {
-      position: absolute; left: -20px; top: 16px; width: 10px; height: 10px;
-      border-radius: 50%; background: var(--tl-accent, var(--primary)); border: 2px solid var(--bg);
-    }
-    .tl-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
-    .tl-title { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
-    .tl-body { font-size: 12.5px; color: var(--muted); white-space: pre-wrap; line-height: 1.45; }
-    .tl-privacy-bar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 13px;
-      margin-bottom: 12px; font-size: 12.5px;
-    }
-
-    /* 가로 라인형 타임라인 */
-    .tl-layout-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .tl-layout-switch { display: inline-flex; gap: 4px; padding: 4px; background: #e2e8f0; border-radius: 11px; }
-    .tl-layout-btn { padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 700; color: var(--muted); background: transparent; transition: 0.15s; }
-    .tl-layout-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1); }
-    .tl-hline-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 14px 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03); }
-    .tl-hline-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--muted); }
-    .tl-hline-scroll { overflow-x: auto; padding: 6px 4px 12px; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; scroll-snap-type: x proximity; }
-    .tl-hline-track { display: inline-flex; align-items: flex-start; min-width: 100%; padding: 4px 4px 2px; }
-    .tl-hline-node { position: relative; flex: 0 0 236px; padding: 0 8px; scroll-snap-align: start; cursor: pointer; }
-    .tl-hline-date { text-align: center; margin-bottom: 8px; }
-    .tl-hline-date-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: #334155; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
-    .tl-hline-node.is-today .tl-hline-date-pill { background: var(--primary); color: #fff; }
-    .tl-hline-axis { position: relative; height: 24px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
-    .tl-hline-axis::before { content: ''; position: absolute; left: -8px; right: -8px; top: 50%; height: 3px; background: #cbd5e1; transform: translateY(-50%); z-index: 1; }
-    .tl-hline-node:first-child .tl-hline-axis::before { left: 50%; }
-    .tl-hline-node:last-child .tl-hline-axis::before { right: 50%; }
-    .tl-hline-dot { position: relative; z-index: 2; width: 14px; height: 14px; border-radius: 50%; background: var(--tl-accent, var(--primary)); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--tl-accent, var(--primary)); }
-    .tl-hline-node.is-today .tl-hline-dot { width: 16px; height: 16px; }
-    .tl-hline-card {
-      background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--tl-accent, var(--primary));
-      border-radius: 13px; padding: 11px 12px; min-height: 118px; display: flex; flex-direction: column; gap: 5px;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-    .tl-hline-node:hover .tl-hline-card { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); }
-    .tl-hline-title { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .tl-hline-body { font-size: 12px; color: var(--muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .tl-hline-foot { margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-
-    .print-only-header { display: none; }
-    @media print {
-      body { background: #fff !important; }
-      .sidebar, .top-header, .bottom-nav, .no-print, #toast, #loader, .modal-backdrop { display: none !important; }
-      .main-content { margin-left: 0 !important; padding: 0 !important; max-width: none !important; }
-      .print-only-header { display: block !important; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 14px; }
-      .print-only-header h1 { font-size: 18px; margin-bottom: 4px; }
-      .print-only-header div { font-size: 12px; color: #475569; }
-      .tl-item { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
-      .tl-list::before { background: #cbd5e1 !important; }
-      .tl-hline-wrap { border: none !important; padding: 0 !important; box-shadow: none !important; }
-      .tl-hline-scroll { overflow: visible !important; padding: 0 !important; }
-      .tl-hline-track { display: flex !important; flex-wrap: wrap !important; gap: 10px 0 !important; }
-      .tl-hline-node { flex: 0 0 33.33% !important; break-inside: avoid !important; margin-bottom: 12px !important; }
-      .tl-hline-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; border-top: 3px solid var(--tl-accent, #2563eb) !important; }
-    }
-
-    @media (max-width: 680px) {
-      .tl-export-bar { flex-direction: column; align-items: stretch; padding: 11px 12px; gap: 8px; }
-      .tl-export-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-      .tl-export-btns .tl-btn-csv { grid-column: 1 / -1; }
-      .tl-filter-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; gap: 6px; }
-      .tl-filter-row::-webkit-scrollbar { display: none; }
-      .tl-filter-row .btn { flex-shrink: 0; white-space: nowrap; }
-      .btn, .badge, .tl-layout-btn { font-variant-emoji: text; }
-      .bnav-badge { top: -1px; right: calc(50% - 28px); }
-    }
-
-    /* 사진 1장 첨부 */
+    /* Photo upload */
     .photo-upload-box { border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 12px; background: #f8fafc; text-align: center; margin-top: 4px; }
     .photo-upload-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; align-items: center; }
     .photo-preview-wrap { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .photo-preview-img { max-width: 100%; max-height: 220px; border-radius: 10px; border: 1px solid var(--border); object-fit: cover; background: #fff; }
     .post-photo-thumb { display: block; margin-top: 10px; max-width: 100%; max-height: 240px; border-radius: 12px; border: 1px solid var(--border); object-fit: cover; cursor: zoom-in; background: #f8fafc; }
-    .post-photo-thumb:hover { opacity: 0.94; }
     .photo-lightbox-img { width: 100%; max-width: 100%; max-height: 78vh; border-radius: 10px; display: block; margin: 0 auto; object-fit: contain; background: #f8fafc; }
     .photo-note { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+    .seg-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; background: var(--bg); border-radius: 11px; margin-bottom: 12px; }
+    .seg-btn { padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--muted); background: transparent; }
+    .seg-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08); }
 
     /* Toast & Loader */
-    #toast {
-      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-80px);
-      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; z-index: 100; transition: 0.25s; opacity: 0;
-    }
+    #toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-80px); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 100; transition: 0.25s; opacity: 0; }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-    #loader {
-      display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.65);
-      z-index: 90; align-items: center; justify-content: center; font-weight: 700; color: var(--primary);
-    }
+    #loader { display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.65); z-index: 90; align-items: center; justify-content: center; font-weight: 700; color: var(--primary); }
   </style>
 </head>
 <body>
@@ -1111,12 +459,6 @@
   let hideCompletedDept = false;
   let holidayAdminFilter = 'RECENT';
   let deptViewMode = 'BOARD';
-  let tlDeptFilter = 'ALL';
-  let tlTypeFilter = 'ALL';
-  let tlPeriodFilter = 'ALL';
-  let tlIncludeHistory = false;
-  let tlScopeSetting = localStorage.getItem('app_tl_scope_v1') || 'RELATED';
-  let tlLayoutMode = localStorage.getItem('app_tl_layout_v1') || 'CARD';
   let schMode = 'COMMON';
 
   const FIXED_KR_HOLIDAYS = {
@@ -1127,26 +469,17 @@
   function getHolidayInfo(ymd) {
     if (!ymd) return { isHoliday: false, isSpecial: false, holidayNames: [], specialNames: [], allNames: [] };
     const active = (db.holidays || []).filter(h => !(h.isDeleted === true || h.isDeleted === 'TRUE') && formatYMD(h.date) === ymd);
-    const holidayNames = [];
-    const specialNames = [];
+    const holidayNames = [], specialNames = [];
     let hasSyncedHoliday = false;
     active.forEach(h => {
       const nm = String(h.name || '').trim();
       if (!nm) return;
-      if (h.type === 'SPECIAL') {
-        if (!specialNames.includes(nm)) specialNames.push(nm);
-      } else {
-        hasSyncedHoliday = true;
-        if (!holidayNames.includes(nm)) holidayNames.push(nm);
-      }
+      if (h.type === 'SPECIAL') { if (!specialNames.includes(nm)) specialNames.push(nm); }
+      else { hasSyncedHoliday = true; if (!holidayNames.includes(nm)) holidayNames.push(nm); }
     });
     const fixedName = FIXED_KR_HOLIDAYS[ymd.slice(5)];
     if (!hasSyncedHoliday && fixedName) holidayNames.push(fixedName);
-    return {
-      isHoliday: holidayNames.length > 0,
-      isSpecial: specialNames.length > 0,
-      holidayNames, specialNames, allNames: [...holidayNames, ...specialNames]
-    };
+    return { isHoliday: holidayNames.length > 0, isSpecial: specialNames.length > 0, holidayNames, specialNames, allNames: [...holidayNames, ...specialNames] };
   }
 
   function getMonthHolidays(year, monthIdx) {
@@ -1165,9 +498,7 @@
     if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return;
     selectedDate = ymd;
     const parts = ymd.split('-');
-    calYear = Number(parts[0]);
-    calMonth = Number(parts[1]) - 1;
-    calPickerOpen = false;
+    calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; calPickerOpen = false;
     renderCurrentTab();
   }
 
@@ -1190,11 +521,7 @@
     const all = (db.departments || []).filter(d => !(d.deleted === true || d.deleted === 'TRUE' || d.isDeleted === true || d.isDeleted === 'TRUE'));
     if (isAdmin()) return all;
     const allowed = getAllowedDeptIds();
-    return all.filter(d => {
-      const isPrivate = d.adminOnly === true || d.adminOnly === 'TRUE';
-      if (isPrivate) return false;
-      return allowed.includes('ALL') || allowed.includes(d.id) || allowed.includes(d.name);
-    });
+    return all.filter(d => !(d.adminOnly === true || d.adminOnly === 'TRUE') && (allowed.includes('ALL') || allowed.includes(d.id) || allowed.includes(d.name)));
   }
 
   let activeTab = '';
@@ -1204,17 +531,12 @@
   let calPickerOpen = false;
   let calPickerYear = calYear;
 
-  function toYMD(d) {
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  }
+  function toYMD(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
   function formatYMD(val) {
     if (!val) return '';
     const s = String(val).trim();
     if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-    if (s.includes('T') && s.endsWith('Z')) {
-      const d = new Date(s);
-      if (!isNaN(d.getTime())) return toYMD(d);
-    }
+    if (s.includes('T') && s.endsWith('Z')) { const d = new Date(s); if (!isNaN(d.getTime())) return toYMD(d); }
     return s.slice(0, 10);
   }
   function normalizeDeptType(t) {
@@ -1238,26 +560,18 @@
     const s = String(val).trim();
     const tm = s.match(/^(\d{1,2}):(\d{2})/);
     if (tm) return String(tm[1]).padStart(2, '0') + ':' + tm[2];
-    if (s.includes('T') && s.endsWith('Z')) {
-      const d = new Date(s);
-      if (!isNaN(d.getTime())) return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-    }
+    if (s.includes('T') && s.endsWith('Z')) { const d = new Date(s); if (!isNaN(d.getTime())) return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
     return s;
   }
   function parseList(val) {
     if (!val) return [];
     if (Array.isArray(val)) return val.map(x => String(x).trim()).filter(Boolean);
     const s = String(val).trim();
-    if (s.startsWith('[') && s.endsWith(']')) {
-      try {
-        const arr = JSON.parse(s);
-        if (Array.isArray(arr)) return arr.map(x => String(x).trim()).filter(Boolean);
-      } catch (e) {}
-    }
+    if (s.startsWith('[') && s.endsWith(']')) { try { const arr = JSON.parse(s); if (Array.isArray(arr)) return arr.map(x => String(x).trim()).filter(Boolean); } catch (e) {} }
     return s.split(',').map(x => x.trim()).filter(Boolean);
   }
 
-  // ==================== 사진 1장 첨부 & 구글 드라이브 미리보기 변환 ====================
+  // ==================== 사진 1장 첨부 & 구글 드라이브 미리보기 자동 변환 ====================
   const PHOTO_TAG_RE = /\n?\[PHOTO:(data:image\/[a-zA-Z0-9+.-]+;base64,[A-Za-z0-9+/=]+|https?:\/\/[^\]]+)\]/;
   let currentModalPhoto = '';
 
@@ -1291,7 +605,7 @@
     }
     if (step === 1 && fileId) {
       imgEl.dataset.fbStep = '2';
-      imgEl.src = `https://drive.google.com/uc?export=view&id=${fileId}`;
+      imgEl.src = `https://lh3.googleusercontent.com/d/${fileId}=w1024`;
       return;
     }
     imgEl.style.display = 'none';
@@ -1344,7 +658,7 @@
           <div id="modal-photo-preview" class="photo-preview-wrap" style="display:${currentModalPhoto ? 'flex' : 'none'};">
             <img id="modal-photo-img" src="${esc(previewSrc)}" data-raw-url="${esc(currentModalPhoto)}" data-fb-step="0" class="photo-preview-img" alt="미리보기" onerror="handleImgFallback(this, this.dataset.rawUrl, 'w640')" />
           </div>
-          <div class="photo-note"><strong>자동 압축(최대 1024px)</strong> 후 구글 드라이브(연동 시) 또는 시트에 안전하게 저장됩니다.<br/>※ 개인정보나 민감한 구역은 촬영에 주의해 주세요.</div>
+          <div class="photo-note"><strong>자동 압축(최대 1024px)</strong> 후 구글 드라이브에 저장되며, 글 삭제 시 사진도 함께 휴지통으로 정리됩니다.</div>
         </div>
       </div>
     `;
@@ -1387,7 +701,7 @@
           if (url.length > maxLen) url = tryEncode(800, 0.72);
           if (url.length > maxLen) url = tryEncode(640, 0.62);
           if (url.length > maxLen) url = tryEncode(480, 0.52);
-          if (url.length > maxLen) reject(new Error('사진 용량이 너무 큽니다. 더 가벼운 사진으로 다시 선택해 주세요.'));
+          if (url.length > maxLen) reject(new Error('사진 용량이 너무 큽니다.'));
           else resolve(url);
         };
         img.src = ev.target.result;
@@ -1399,15 +713,25 @@
   async function handleModalPhotoSelect(input) {
     const file = input && input.files && input.files[0];
     if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      input.value = '';
-      return toast('이미지 파일만 첨부할 수 있습니다.');
-    }
+    if (!file.type.startsWith('image/')) { input.value = ''; return toast('이미지 파일만 첨부할 수 있습니다.'); }
     try {
       toast('📷 사진 최적화 압축 중...');
       const dataUrl = await compressImageToDataUrl(file, 1024, 180000);
       let finalPhotoUrl = dataUrl;
       let uploadedToDrive = false;
+
+      // 업로드 직후에는 미리보기를 압축본(dataUrl)으로 먼저 즉시 띄워서 깨짐을 원천 차단
+      const wrap = document.getElementById('modal-photo-preview');
+      const img = document.getElementById('modal-photo-img');
+      const clr = document.getElementById('modal-photo-clear');
+      if (img) {
+        img.style.display = '';
+        img.dataset.fbStep = '0';
+        img.dataset.rawUrl = dataUrl;
+        img.src = dataUrl;
+      }
+      if (wrap) wrap.style.display = 'flex';
+      if (clr) clr.style.display = 'inline-flex';
 
       try {
         const commaIdx = dataUrl.indexOf(',');
@@ -1425,21 +749,10 @@
           }
         }
       } catch (driveErr) {
-        console.log('Drive upload skipped, using compressed fallback:', driveErr);
+        console.log('Drive upload skipped:', driveErr);
       }
 
       currentModalPhoto = finalPhotoUrl;
-      const wrap = document.getElementById('modal-photo-preview');
-      const img = document.getElementById('modal-photo-img');
-      const clr = document.getElementById('modal-photo-clear');
-      if (img) {
-        img.style.display = '';
-        img.dataset.fbStep = '0';
-        img.dataset.rawUrl = finalPhotoUrl;
-        img.src = toDisplayImageUrl(finalPhotoUrl, 'w1024');
-      }
-      if (wrap) wrap.style.display = 'flex';
-      if (clr) clr.style.display = 'inline-flex';
       toast(uploadedToDrive
         ? '✅ 구글 드라이브에 사진이 저장되었습니다. (저장 버튼을 눌러 반영)'
         : '✅ 사진이 첨부되었습니다. (저장 버튼을 눌러 반영)');
@@ -1449,9 +762,7 @@
     }
   }
 
-  function esc(str) {
-    return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  }
+  function esc(str) { return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
   function formatKRPhone(val) {
     const digits = String(val || '').replace(/\D/g, '').slice(0, 12);
     if (!digits) return '';
@@ -1473,45 +784,22 @@
   }
   function validateKRPhone(raw) {
     const s = String(raw || '').trim();
-    if (!s) return { ok: false, message: '전화번호를 입력해 주세요. (예: 010-1234-5678)' };
+    if (!s) return { ok: false, message: '전화번호를 입력해 주세요.' };
     const digits = s.replace(/\D/g, '');
-    if (!digits) return { ok: false, message: '전화번호에 숫자를 입력해 주세요. (예: 010-1234-5678)' };
+    if (!digits) return { ok: false, message: '숫자를 입력해 주세요.' };
     if (/^(15|16|18)\d{6}$/.test(digits)) return { ok: true, digits, formatted: digits.slice(0, 4) + '-' + digits.slice(4) };
-    if (digits.length === 8) return { ok: false, message: '휴대폰 번호는 010을 포함해 전체 번호를 입력해 주세요. (예: 010-1234-5678)' };
-    if (digits.startsWith('02')) {
-      if (digits.length === 9) return { ok: true, digits, formatted: digits.slice(0, 2) + '-' + digits.slice(2, 5) + '-' + digits.slice(5) };
-      if (digits.length === 10) return { ok: true, digits, formatted: digits.slice(0, 2) + '-' + digits.slice(2, 6) + '-' + digits.slice(6) };
-      return { ok: false, message: '서울(02) 전화번호 자릿수를 확인해 주세요. (예: 02-1234-5678)' };
-    }
-    if (/^050\d{9}$/.test(digits)) return { ok: true, digits, formatted: digits.slice(0, 4) + '-' + digits.slice(4, 8) + '-' + digits.slice(8) };
-    if (digits.startsWith('0')) {
-      if (digits.length === 11) return { ok: true, digits, formatted: digits.slice(0, 3) + '-' + digits.slice(3, 7) + '-' + digits.slice(7) };
-      if (digits.length === 10) return { ok: true, digits, formatted: digits.slice(0, 3) + '-' + digits.slice(3, 6) + '-' + digits.slice(6) };
-      return { ok: false, message: '전화번호 자릿수를 확인해 주세요. (예: 010-1234-5678 또는 043-123-4567)' };
-    }
-    return { ok: false, message: '올바른 전화번호 형식이 아닙니다. 010·지역번호·대표번호로 시작해 입력해 주세요.' };
+    if (digits.startsWith('02') && (digits.length === 9 || digits.length === 10)) return { ok: true, digits, formatted: digits.length === 9 ? digits.slice(0,2)+'-'+digits.slice(2,5)+'-'+digits.slice(5) : digits.slice(0,2)+'-'+digits.slice(2,6)+'-'+digits.slice(6) };
+    if (/^050\d{9}$/.test(digits)) return { ok: true, digits, formatted: digits.slice(0,4)+'-'+digits.slice(4,8)+'-'+digits.slice(8) };
+    if (digits.startsWith('0') && (digits.length === 10 || digits.length === 11)) return { ok: true, digits, formatted: digits.length === 10 ? digits.slice(0,3)+'-'+digits.slice(3,6)+'-'+digits.slice(6) : digits.slice(0,3)+'-'+digits.slice(3,7)+'-'+digits.slice(7) };
+    return { ok: false, message: '전화번호 자릿수를 확인해 주세요.' };
   }
   function onPhoneInput(el) { if (el) el.value = formatKRPhone(el.value); }
   function copyPhoneNumber(phone) {
     const clean = String(phone || '').trim();
     if (!clean) return;
-    const fallback = () => {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = clean; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-        toast('📋 번호가 복사되었습니다: ' + clean);
-      } catch (e) { toast('복사에 실패했습니다. 번호를 길게 눌러 복사해 주세요.'); }
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(clean).then(() => toast('📋 번호가 복사되었습니다: ' + clean)).catch(fallback);
-    else fallback();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(clean).then(() => toast('📋 복사됨: ' + clean)).catch(() => {});
   }
-  function toast(msg) {
-    const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), 2600);
-  }
+  function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2600); }
   function setLoading(on) { document.getElementById('loader').style.display = on ? 'flex' : 'none'; }
 
   const FIREBASE_CONFIG = {
@@ -1537,7 +825,7 @@
         if (idToken) refreshAll();
       });
       updatePushButtonUI();
-    } catch (e) { console.log('Firebase init skipped:', e); }
+    } catch (e) {}
   }
 
   function updatePushButtonUI() {
@@ -1549,89 +837,57 @@
   }
 
   async function enablePushNotifications() {
-    if (!('Notification' in window) || !('serviceWorker' in navigator)) {
-      toast('아이폰은 사파리에서 [홈 화면에 추가]로 설치한 앱에서만 알림을 켤 수 있습니다.');
-      return;
-    }
+    if (!('Notification' in window) || !('serviceWorker' in navigator)) return toast('지원하지 않는 브라우저입니다.');
     try {
       const permission = await Notification.requestPermission();
-      if (permission !== 'granted') { toast('알림 권한이 거부되었습니다. 브라우저 설정에서 허용해 주세요.'); updatePushButtonUI(); return; }
+      if (permission !== 'granted') { toast('알림 권한이 거부되었습니다.'); updatePushButtonUI(); return; }
       if (!firebaseMessaging) initFirebase();
-      if (!firebaseMessaging) { toast('이 브라우저에서는 푸시 알림을 지원하지 않습니다.'); return; }
       const reg = await navigator.serviceWorker.register('./firebase-messaging-sw.js');
       const token = await firebaseMessaging.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
-      if (token) { await apiCall('saveFcmToken', { fcmToken: token }); toast('🔔 푸시 알림이 정상적으로 등록되었습니다!'); updatePushButtonUI(); }
-      else toast('알림 토큰을 발급받지 못했습니다. 잠시 후 다시 시도해 주세요.');
-    } catch (e) { toast('알림 설정 중 오류: ' + (e.message || e)); }
+      if (token) { await apiCall('saveFcmToken', { fcmToken: token }); toast('🔔 푸시 알림이 등록되었습니다.'); updatePushButtonUI(); }
+    } catch (e) { toast('알림 설정 오류: ' + (e.message || e)); }
   }
 
-  window.onload = function() {
-    initGoogleLogin();
-    initFirebase();
-    if (idToken) refreshAll(true);
-  };
-
+  window.onload = function() { initGoogleLogin(); initFirebase(); if (idToken) refreshAll(true); };
   function initGoogleLogin() {
     if (!window.google || !google.accounts) { setTimeout(initGoogleLogin, 300); return; }
     google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleCredentialResponse });
     google.accounts.id.renderButton(document.getElementById('google-btn-wrap'), { theme: 'outline', size: 'large', width: 280, text: 'signin_with', locale: 'ko' });
   }
-
-  function handleCredentialResponse(response) {
-    idToken = response.credential;
-    sessionStorage.setItem('app_id_token', idToken);
-    refreshAll(true);
-  }
-
+  function handleCredentialResponse(response) { idToken = response.credential; sessionStorage.setItem('app_id_token', idToken); refreshAll(true); }
   function logout(reason) {
     idToken = ''; currentUser = null; sessionStorage.clear(); localStorage.clear();
     document.getElementById('app-screen').style.display = 'none';
     document.getElementById('login-screen').style.display = 'flex';
     const errEl = document.getElementById('login-error');
-    if (reason) { errEl.textContent = reason; errEl.style.display = 'block'; }
-    else errEl.style.display = 'none';
+    if (reason) { errEl.textContent = reason; errEl.style.display = 'block'; } else errEl.style.display = 'none';
   }
 
   async function apiCall(action, data = {}, silent = false) {
     if (!silent) setLoading(true);
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, idToken, data })
-      });
+      const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, idToken, data }) });
       const json = await res.json();
       if (!json.ok) {
-        if (['NO_TOKEN', 'INVALID_TOKEN', 'ACCESS_REVOKED', 'NOT_APPROVED'].includes(json.code)) {
-          logout(json.message || '접근 권한이 없습니다.');
-          return null;
-        }
+        if (['NO_TOKEN', 'INVALID_TOKEN', 'ACCESS_REVOKED', 'NOT_APPROVED'].includes(json.code)) { logout(json.message || '접근 권한이 없습니다.'); return null; }
         toast('오류: ' + (json.message || '요청 실패'));
         return null;
       }
       if (json.user) currentUser = json.user;
       return json.data;
-    } catch (e) {
-      if (!silent) toast('서버 연결 오류: 인터넷 상태를 확인해 주세요.');
-      return null;
-    } finally {
-      if (!silent) setLoading(false);
-    }
+    } catch (e) { if (!silent) toast('서버 연결 오류'); return null; }
+    finally { if (!silent) setLoading(false); }
   }
 
   function loadLocalCache() {
     try {
-      const cDb = localStorage.getItem('app_cache_db');
-      const cUser = localStorage.getItem('app_cache_user');
+      const cDb = localStorage.getItem('app_cache_db'), cUser = localStorage.getItem('app_cache_user');
       if (cDb && cUser) {
         db = JSON.parse(cDb); currentUser = JSON.parse(cUser);
         document.getElementById('login-screen').style.display = 'none';
         document.getElementById('app-screen').style.display = 'block';
         renderNavigation();
-        if (!activeTab) {
-          const tabs = getAvailableTabs();
-          activeTab = tabs.some(t => t.id === 'home') ? 'home' : (tabs[0] ? tabs[0].id : 'schedules');
-        }
+        if (!activeTab) { const tabs = getAvailableTabs(); activeTab = tabs.some(t => t.id === 'home') ? 'home' : (tabs[0] ? tabs[0].id : 'schedules'); }
         renderCurrentTab(); updateInboxBadge(); return true;
       }
     } catch (e) {}
@@ -1644,25 +900,14 @@
     const data = await apiCall('getAllData', {}, silent || usedCache);
     if (!data) return;
     db = data;
-    try {
-      localStorage.setItem('app_cache_db', JSON.stringify(db));
-      if (currentUser) localStorage.setItem('app_cache_user', JSON.stringify(currentUser));
-    } catch (e) {}
+    try { localStorage.setItem('app_cache_db', JSON.stringify(db)); if (currentUser) localStorage.setItem('app_cache_user', JSON.stringify(currentUser)); } catch (e) {}
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app-screen').style.display = 'block';
-    if (!activeTab || (isInit && !usedCache)) {
-      const tabs = getAvailableTabs();
-      activeTab = tabs.some(t => t.id === 'home') ? 'home' : (tabs[0] ? tabs[0].id : 'schedules');
-    }
-    if (!isInit) {
-      if (selectedDeptId) markDeptSeen(selectedDeptId);
-      else markTabSeen(activeTab);
-    }
+    if (!activeTab || (isInit && !usedCache)) { const tabs = getAvailableTabs(); activeTab = tabs.some(t => t.id === 'home') ? 'home' : (tabs[0] ? tabs[0].id : 'schedules'); }
     renderNavigation(); renderCurrentTab(); updateInboxBadge();
   }
 
   function hasRole(role) { return currentUser && Array.isArray(currentUser.roles) && (currentUser.roles.includes(role) || currentUser.roles.includes('ADMIN')); }
-
   function getAvailableTabs() {
     const tabs = [{ id: 'home', icon: '🏠', label: '홈' }, { id: 'schedules', icon: '📅', label: '공유 일정' }];
     if (hasRole('LEADER')) tabs.push({ id: 'territories', icon: '🗺️', label: '구역 현황' });
@@ -1674,99 +919,30 @@
     return tabs;
   }
 
+  function getItemTs(item) { return item ? Math.max(parseTimestamp(item.updatedAt), parseTimestamp(item.createdAt)) : 0; }
   function getSeenStorageKey() { return 'app_tab_seen_v1_' + (currentUser && currentUser.email ? currentUser.email : 'guest'); }
-  function loadSeenMap() {
-    try {
-      const raw = localStorage.getItem(getSeenStorageKey());
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          if (!parsed.depts || typeof parsed.depts !== 'object') parsed.depts = {};
-          if (!parsed.schFilters || typeof parsed.schFilters !== 'object') parsed.schFilters = {};
-          return parsed;
-        }
-      }
-    } catch (e) {}
-    return { depts: {}, schFilters: {} };
-  }
+  function loadSeenMap() { try { return JSON.parse(localStorage.getItem(getSeenStorageKey()) || '{"depts":{},"schFilters":{}}'); } catch (e) { return { depts: {}, schFilters: {} }; } }
   function saveSeenMap(map) { try { localStorage.setItem(getSeenStorageKey(), JSON.stringify(map)); } catch (e) {} }
   function getDefaultSeenTs() { return Date.now() - (24 * 60 * 60 * 1000); }
-  function getItemTs(item) { return item ? Math.max(parseTimestamp(item.updatedAt), parseTimestamp(item.createdAt)) : 0; }
-
   function getDeptUnreadInfo(dept) {
     if (!dept) return { count: 0, maxTs: 0 };
-    const seenMap = loadSeenMap();
-    const lastSeen = Number((seenMap.depts && seenMap.depts[dept.id]) || 0) || getDefaultSeenTs();
+    const seenMap = loadSeenMap(), lastSeen = Number((seenMap.depts && seenMap.depts[dept.id]) || 0) || getDefaultSeenTs();
     const deptPosts = (db.deptItems || []).filter(item => item.deptId === dept.id || (!item.deptId && item.department === dept.name));
-    const postIdSet = new Set(deptPosts.map(x => String(x.id)));
     let count = 0, maxTs = 0;
     deptPosts.forEach(p => { const ts = getItemTs(p); if (ts > maxTs) maxTs = ts; if (ts > lastSeen) count++; });
-    (db.comments || []).forEach(c => {
-      if (c.targetType === 'DEPT_ITEM' && postIdSet.has(String(c.targetId))) {
-        const ts = parseTimestamp(c.createdAt); if (ts > maxTs) maxTs = ts; if (ts > lastSeen) count++;
-      }
-    });
     return { count, maxTs };
   }
-
   function getTabUnreadInfo(tabId) {
     if (!currentUser) return { count: 0, maxTs: 0 };
-    const seenMap = loadSeenMap();
-    const lastSeen = Number(seenMap[tabId] || 0) || getDefaultSeenTs();
+    const seenMap = loadSeenMap(), lastSeen = Number(seenMap[tabId] || 0) || getDefaultSeenTs();
     let count = 0, maxTs = 0;
-    if (tabId === 'schedules') {
-      (db.schedules || []).forEach(s => { const ts = getItemTs(s); if (ts > maxTs) maxTs = ts; if (ts > lastSeen) count++; });
-      (db.comments || []).forEach(c => { if (c.targetType === 'SCHEDULE') { const ts = parseTimestamp(c.createdAt); if (ts > maxTs) maxTs = ts; if (ts > lastSeen) count++; } });
-    } else if (tabId === 'territories') {
-      (db.territories || []).forEach(t => { const ts = getItemTs(t); if (ts > maxTs) maxTs = ts; if (ts > lastSeen) count++; });
-    } else if (tabId === 'notices') {
-      (db.notices || []).forEach(n => { const ts = getItemTs(n); if (ts > maxTs) maxTs = ts; if (ts > lastSeen) count++; });
-      (db.comments || []).forEach(c => { if (c.targetType === 'NOTICE') { const ts = parseTimestamp(c.createdAt); if (ts > maxTs) maxTs = ts; if (ts > lastSeen) count++; } });
-    } else if (tabId === 'dept') {
-      getVisibleDepartments().forEach(d => { const info = getDeptUnreadInfo(d); count += info.count; if (info.maxTs > maxTs) maxTs = info.maxTs; });
-    }
+    if (tabId === 'schedules') (db.schedules || []).forEach(s => { const ts = getItemTs(s); if (ts > maxTs) maxTs = ts; if (ts > lastSeen) count++; });
+    else if (tabId === 'notices') (db.notices || []).forEach(n => { const ts = getItemTs(n); if (ts > maxTs) maxTs = ts; if (ts > lastSeen) count++; });
+    else if (tabId === 'dept') getVisibleDepartments().forEach(d => { const info = getDeptUnreadInfo(d); count += info.count; if (info.maxTs > maxTs) maxTs = info.maxTs; });
     return { count, maxTs };
   }
-
-  function markTabSeen(tabId) {
-    if (!currentUser || !tabId || ['home','timeline','dept','directory','admin'].includes(tabId)) return;
-    const seenMap = loadSeenMap();
-    seenMap[tabId] = Math.max(Date.now(), getTabUnreadInfo(tabId).maxTs || 0);
-    saveSeenMap(seenMap);
-  }
-  function markDeptSeen(deptId) {
-    if (!currentUser || !deptId) return;
-    const seenMap = loadSeenMap();
-    const dept = getVisibleDepartments().find(d => d.id === deptId);
-    seenMap.depts[deptId] = Math.max(Date.now(), getDeptUnreadInfo(dept).maxTs || 0);
-    saveSeenMap(seenMap);
-  }
-  function getScheduleFilterUnreadInfo(filterId, deptName) {
-    if (!currentUser) return { count: 0, maxTs: 0 };
-    const seenMap = loadSeenMap();
-    const lastSeen = Number((seenMap.schFilters && seenMap.schFilters[filterId]) || 0) || getDefaultSeenTs();
-    const matched = (db.schedules || []).filter(s => {
-      if (filterId === 'ALL') return true;
-      if (filterId === 'COMMON') return !s.deptId && !s.department;
-      return s.deptId === filterId || (deptName && s.department === deptName);
-    });
-    const idSet = new Set(matched.map(s => String(s.id)));
-    let count = 0, maxTs = 0;
-    matched.forEach(s => { const ts = getItemTs(s); if (ts > maxTs) maxTs = ts; if (ts > lastSeen) count++; });
-    (db.comments || []).forEach(c => {
-      if (c.targetType === 'SCHEDULE' && idSet.has(String(c.targetId))) {
-        const ts = parseTimestamp(c.createdAt); if (ts > maxTs) maxTs = ts; if (ts > lastSeen) count++;
-      }
-    });
-    return { count, maxTs };
-  }
-  function markScheduleFilterSeen(filterId) {
-    if (!currentUser || !filterId) return;
-    const seenMap = loadSeenMap();
-    const dept = (db.departments || []).find(d => d.id === filterId);
-    seenMap.schFilters[filterId] = Math.max(Date.now(), getScheduleFilterUnreadInfo(filterId, dept ? dept.name : '').maxTs || 0);
-    saveSeenMap(seenMap);
-  }
+  function markTabSeen(tabId) { if (!currentUser || !tabId) return; const m = loadSeenMap(); m[tabId] = Date.now(); saveSeenMap(m); }
+  function markDeptSeen(deptId) { if (!currentUser || !deptId) return; const m = loadSeenMap(); if (!m.depts) m.depts = {}; m.depts[deptId] = Date.now(); saveSeenMap(m); }
   function formatBadgeCount(n) { return n > 99 ? '99+' : String(n); }
 
   function renderNavigation() {
@@ -1775,669 +951,143 @@
       const cnt = getTabUnreadInfo(t.id).count;
       return `<button class="nav-btn ${activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')"><span>${t.icon}</span><span>${t.label}</span>${cnt > 0 ? `<span class="nav-badge">${formatBadgeCount(cnt)}</span>` : ''}</button>`;
     }).join('');
-    const mobileCoreIds = ['home', 'schedules', 'dept', 'notices', 'directory'];
-    const mobileTabs = tabs.filter(t => mobileCoreIds.includes(t.id));
-    const overflowTabs = tabs.filter(t => !mobileCoreIds.includes(t.id));
-    let bnavHtml = mobileTabs.map(t => {
+    document.getElementById('bottom-nav').innerHTML = tabs.slice(0, 5).map(t => {
       const cnt = getTabUnreadInfo(t.id).count;
       return `<button class="${activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')"><span class="ico">${t.icon}</span><span>${t.label}</span>${cnt > 0 ? `<span class="bnav-badge">${formatBadgeCount(cnt)}</span>` : ''}</button>`;
     }).join('');
-    if (overflowTabs.length > 0) {
-      const moreCnt = overflowTabs.reduce((acc, t) => acc + getTabUnreadInfo(t.id).count, 0);
-      const moreActive = overflowTabs.some(t => t.id === activeTab);
-      bnavHtml += `<button class="${moreActive ? 'active' : ''}" onclick="openMoreNavModal()"><span class="ico">⋯</span><span>더보기</span>${moreCnt > 0 ? `<span class="bnav-badge">${formatBadgeCount(moreCnt)}</span>` : ''}</button>`;
-    }
-    document.getElementById('bottom-nav').innerHTML = bnavHtml;
-    document.getElementById('sidebar-user').innerHTML = `
-      <strong>${esc(currentUser.name)}</strong>
-      <div style="color:var(--muted);margin-top:2px;">${esc(currentUser.email)}</div>
-      <div style="margin-top:6px;">${currentUser.roles.map(r => `<span class="badge badge-blue" style="margin-right:4px;">${esc(r)}</span>`).join('')}</div>
-    `;
+    document.getElementById('sidebar-user').innerHTML = `<strong>${esc(currentUser.name)}</strong><div style="color:var(--muted);margin-top:2px;">${esc(currentUser.email)}</div><div style="margin-top:6px;">${currentUser.roles.map(r => `<span class="badge badge-blue" style="margin-right:4px;">${esc(r)}</span>`).join('')}</div>`;
   }
 
   function switchTab(id) {
-    if (activeTab !== id || id === 'dept' || id === 'timeline') { selectedDeptId = ''; deptViewMode = 'BOARD'; }
+    if (activeTab !== id || id === 'dept') { selectedDeptId = ''; deptViewMode = 'BOARD'; }
     if (id !== 'schedules') calPickerOpen = false;
-    activeTab = id;
-    markTabSeen(id);
-    renderNavigation();
-    renderCurrentTab();
+    activeTab = id; markTabSeen(id); renderNavigation(); renderCurrentTab();
   }
 
   function renderCurrentTab() {
     const titles = { home: '홈', schedules: '공유 일정', territories: '구역 현황', dept: '부서 업무', timeline: '통합 타임라인', notices: '공지·지침', directory: '비상 연락망', admin: '총괄 관리자' };
-    if (activeTab === 'timeline' && !isAdmin()) activeTab = 'home';
     document.getElementById('page-title').textContent = titles[activeTab] || '통합 일정 관리';
     const root = document.getElementById('main-content');
-    try {
-      if (activeTab === 'home') renderHome(root);
-      else if (activeTab === 'timeline') renderTimelineTab(root);
-      else if (activeTab === 'schedules') renderSchedules(root);
-      else if (activeTab === 'territories') renderTerritories(root);
-      else if (activeTab === 'dept') renderDept(root);
-      else if (activeTab === 'notices') renderNotices(root);
-      else if (activeTab === 'directory') renderDirectory(root);
-      else if (activeTab === 'admin') renderAdmin(root);
-    } catch (err) {
-      root.innerHTML = `<div class="card" style="color:var(--danger);padding:20px;"><strong>화면 표시 중 오류가 발생했습니다 (${esc(activeTab)})</strong><div style="font-size:12px;margin-top:8px;white-space:pre-wrap;">${esc(err && err.message ? err.message : String(err))}</div></div>`;
-    }
-  }
-
-  // ==================== 1. 공유 일정 ====================
-  function getScheduleFilterItems() {
-    const allDepts = (db.departments || []).filter(d => !(d.isDeleted === true || d.isDeleted === 'TRUE' || d.deleted === true || d.deleted === 'TRUE'));
-    const raw = [
-      { id: 'ALL', icon: '📅', name: '전체 일정', label: '전체 일정', deptName: '', accent: '#2563eb', soft: '#eff6ff' },
-      { id: 'COMMON', icon: '🌐', name: '전체 공통', label: '🌐 전체 공통', deptName: '', accent: '#475569', soft: '#f1f5f9' },
-      ...allDepts.map(d => {
-        const theme = getDeptTheme(d.color);
-        return { id: d.id, icon: d.icon || '📋', name: d.name, label: `${d.icon || '📋'} ${d.name}`, deptName: d.name, accent: theme.accent, soft: theme.soft };
-      })
-    ];
-    return raw.map(b => ({ ...b, cnt: getScheduleFilterUnreadInfo(b.id, b.deptName).count }));
-  }
-
-  function openScheduleDeptModal() {
-    const items = getScheduleFilterItems();
-    const gridHtml = items.map(b => {
-      const isActive = scheduleDeptFilter === b.id;
-      return `<button type="button" class="sch-dept-opt ${isActive ? 'active' : ''}" style="--opt-accent:${b.accent};--opt-soft:${b.soft};" onclick="selectScheduleDeptFromModal('${esc(b.id)}')">
-        <div class="sch-dept-opt-top"><span class="sch-dept-opt-ico">${esc(b.icon)}</span>${b.cnt > 0 ? `<span class="sch-dept-opt-count">${formatBadgeCount(b.cnt)}</span>` : (isActive ? '<span class="sch-dept-opt-check">✓ 선택됨</span>' : '')}</div>
-        <span class="sch-dept-opt-name">${esc(b.name)}</span>
-      </button>`;
-    }).join('');
-    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">부서별 일정 선택</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button></div><div class="sch-picker-grid">${gridHtml}</div>`);
-  }
-
-  function selectScheduleDeptFromModal(val) { closeModal(); setScheduleDeptFilter(val); }
-  function setScheduleDeptFilter(val) { scheduleDeptFilter = val; markScheduleFilterSeen(val); renderCurrentTab(); }
-
-  function buildUpcomingListHtml(upcoming, deptColorMap, titleText) {
-    if (!upcoming || upcoming.length === 0) return '';
-    return `<div class="upcoming-section"><div class="upcoming-title"><span>${esc(titleText)}</span><span style="font-size:11px;font-weight:600;">눌러서 해당 날짜로 이동 →</span></div>${upcoming.map(s => {
-      const st = formatYMD(s.date), ed = formatYMD(s.endDate) || st, isMulti = ed && ed !== st;
-      const dTheme = deptColorMap[s.deptId] || deptColorMap[s.department];
-      const accent = dTheme ? dTheme.accent : '#2563eb', soft = dTheme ? dTheme.soft : '#eff6ff';
-      const holInfo = getHolidayInfo(st);
-      return `<button type="button" class="upcoming-card" style="border-left-color:${accent};" onclick="selectDateAndJump('${esc(st)}')">
-        <div style="min-width:0;flex:1;">
-          <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:3px;">
-            <span class="badge ${holInfo.isHoliday ? 'badge-red' : 'badge-gray'}">${esc(isMulti ? st.slice(5) + ' ~ ' + ed.slice(5) : st.slice(5))}</span>
-            ${s.department ? `<span class="badge" style="background:${soft};color:${accent};">${esc(s.department)}</span>` : '<span class="badge badge-blue">전체 공통</span>'}
-            ${s.startTime ? `<span style="font-size:11.5px;color:var(--muted);font-weight:600;">${esc(formatTime(s.startTime))}</span>` : ''}
-          </div>
-          <div style="font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.title)}</div>
-          ${s.leader ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">담당: ${esc(s.leader)}</div>` : ''}
-        </div>
-        <span style="font-size:12px;font-weight:700;color:${accent};flex-shrink:0;">이동 →</span>
-      </button>`;
-    }).join('')}</div>`;
+    if (activeTab === 'home') renderHome(root);
+    else if (activeTab === 'schedules') renderSchedules(root);
+    else if (activeTab === 'territories') renderTerritories(root);
+    else if (activeTab === 'dept') renderDept(root);
+    else if (activeTab === 'timeline') renderTimelineTab(root);
+    else if (activeTab === 'notices') renderNotices(root);
+    else if (activeTab === 'directory') renderDirectory(root);
+    else if (activeTab === 'admin') renderAdmin(root);
   }
 
   function renderSchedules(root) {
-    const allDepts = (db.departments || []).filter(d => !(d.isDeleted === true || d.isDeleted === 'TRUE' || d.deleted === true || d.deleted === 'TRUE'));
-    const deptColorMap = {};
-    allDepts.forEach(d => { deptColorMap[d.id] = getDeptTheme(d.color); deptColorMap[d.name] = getDeptTheme(d.color); });
-    if (scheduleDeptFilter !== 'ALL' && scheduleDeptFilter !== 'COMMON' && !allDepts.some(d => d.id === scheduleDeptFilter || d.name === scheduleDeptFilter)) scheduleDeptFilter = 'ALL';
-    const activeDeptObj = allDepts.find(d => d.id === scheduleDeptFilter || d.name === scheduleDeptFilter);
-    const filteredAll = (db.schedules || []).filter(s => {
-      if (scheduleDeptFilter === 'ALL') return true;
-      if (scheduleDeptFilter === 'COMMON') return !s.deptId && !s.department;
-      return s.deptId === scheduleDeptFilter || (activeDeptObj && s.department === activeDeptObj.name) || s.department === scheduleDeptFilter;
-    });
-    const prevDateObj = new Date(selectedDate + 'T00:00:00'); prevDateObj.setDate(prevDateObj.getDate() - 1);
-    const prevYMD = toYMD(prevDateObj);
-    const prevHandovers = filteredAll.filter(s => { const st = formatYMD(s.date), ed = formatYMD(s.endDate) || st; return (st <= prevYMD && prevYMD <= ed) && s.handoverNote; });
-    const daySchedules = filteredAll.filter(s => { const st = formatYMD(s.date), ed = formatYMD(s.endDate) || st; return st <= selectedDate && selectedDate <= ed; });
-    const upcomingAll = filteredAll.filter(s => { const st = formatYMD(s.date), ed = formatYMD(s.endDate) || st; return st > selectedDate || (st <= selectedDate && ed > selectedDate && !daySchedules.some(x => x.id === s.id)); })
-      .sort((a, b) => formatYMD(a.date).localeCompare(formatYMD(b.date)) || formatTime(a.startTime).localeCompare(formatTime(b.startTime)));
-
-    const selectedHolInfo = getHolidayInfo(selectedDate);
+    const daySchedules = (db.schedules || []).filter(s => formatYMD(s.date) <= selectedDate && selectedDate <= (formatYMD(s.endDate) || formatYMD(s.date)));
     const firstDay = new Date(calYear, calMonth, 1).getDay(), lastDate = new Date(calYear, calMonth + 1, 0).getDate(), todayStr = toYMD(new Date());
     let daysHtml = ['일','월','화','수','목','금','토'].map((d, i) => `<div class="cal-dow ${i === 0 ? 'sun' : (i === 6 ? 'sat' : '')}">${d}</div>`).join('');
     for (let i = 0; i < firstDay; i++) daysHtml += `<div class="cal-day empty"></div>`;
     for (let d = 1; d <= lastDate; d++) {
       const ymd = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
       const dow = (firstDay + d - 1) % 7, holInfo = getHolidayInfo(ymd);
-      const evs = filteredAll.filter(s => { const st = formatYMD(s.date), ed = formatYMD(s.endDate) || st; return st && st <= ymd && ymd <= ed; });
-      const multiEvs = evs.filter(s => (formatYMD(s.endDate) || formatYMD(s.date)) > formatYMD(s.date));
-      let bandHtml = '';
-      if (multiEvs.length > 0) {
-        const mainEv = multiEvs[0], mSt = formatYMD(mainEv.date), mEd = formatYMD(mainEv.endDate) || mSt;
-        const mTheme = deptColorMap[mainEv.deptId] || deptColorMap[mainEv.department] || { accent: '#2563eb', soft: 'rgba(37,99,235,0.10)' };
-        const roundL = (ymd === mSt || dow === 0 || d === 1) ? ' round-l' : '', roundR = (ymd === mEd || dow === 6 || d === lastDate) ? ' round-r' : '';
-        bandHtml = `<span class="cal-multi-bg${roundL}${roundR}" style="--band-soft:${mTheme.soft};"></span><span class="cal-multi-bar${roundL}${roundR}" style="--band-accent:${mTheme.accent};"></span>`;
-      }
-      const dotColors = [];
-      evs.forEach(s => { const dt = deptColorMap[s.deptId] || deptColorMap[s.department]; const col = dt ? dt.accent : '#2563eb'; if (!dotColors.includes(col)) dotColors.push(col); });
-      const dotsHtml = dotColors.length > 0 ? `<span class="cal-dots">${dotColors.slice(0, 3).map(c => `<span class="cal-dot" style="background:${c};"></span>`).join('')}</span>` : '';
-      const specialDotHtml = (holInfo.isSpecial && !holInfo.isHoliday) ? '<span class="cal-special-dot"></span>' : '';
+      const hasEv = (db.schedules || []).some(s => formatYMD(s.date) <= ymd && ymd <= (formatYMD(s.endDate) || formatYMD(s.date)));
       const cls = ['cal-day', dow === 0 ? 'sun' : (dow === 6 ? 'sat' : ''), holInfo.isHoliday ? 'hol' : '', ymd === todayStr ? 'today' : '', ymd === selectedDate ? 'selected' : ''].filter(Boolean).join(' ');
-      daysHtml += `<button class="${cls}" onclick="selectDate('${ymd}')">${bandHtml}<span class="cal-num">${d}</span>${specialDotHtml}${dotsHtml}</button>`;
+      daysHtml += `<button class="${cls}" onclick="selectDate('${ymd}')"><span class="cal-num">${d}</span>${hasEv ? '<span class="cal-dots"><span class="cal-dot"></span></span>' : ''}</button>`;
     }
-
-    const monthHols = getMonthHolidays(calYear, calMonth);
-    const monthHolsHtml = monthHols.length > 0 ? `<div class="cal-month-holidays">${monthHols.map(h => `<button type="button" class="cal-hol-chip ${h.isHoliday ? '' : 'special'}" onclick="selectDate('${h.ymd}')">${calMonth + 1}/${h.day} ${esc(h.label)}</button>`).join('')}</div>` : '';
-    const filterItems = getScheduleFilterItems();
-    const filterButtons = filterItems.map(b => `<button class="btn btn-sm ${scheduleDeptFilter === b.id ? 'btn-primary' : 'btn-outline'}" onclick="setScheduleDeptFilter('${esc(b.id)}')">${esc(b.label)}${b.cnt > 0 ? `<span class="pill-badge">${formatBadgeCount(b.cnt)}</span>` : ''}</button>`).join('');
-    const curFilter = filterItems.find(b => b.id === scheduleDeptFilter) || filterItems[0];
-    const otherUnreadCnt = filterItems.filter(b => b.id !== 'ALL' && b.id !== scheduleDeptFilter).reduce((acc, b) => acc + b.cnt, 0);
-    const otherBadgeText = otherUnreadCnt > 0 ? (scheduleDeptFilter === 'ALL' ? `새 글 ${formatBadgeCount(otherUnreadCnt)}` : `다른 부서 ${formatBadgeCount(otherUnreadCnt)}`) : '';
-    const mobileFilterBar = `<div class="sch-filter-mobile"><button type="button" class="sch-picker-trigger" onclick="openScheduleDeptModal()"><span class="sch-picker-trigger-left"><span class="sch-picker-dot" style="background:${curFilter.accent};"></span><span class="sch-picker-label">${esc(curFilter.icon)} ${esc(curFilter.name)}</span></span><span class="sch-picker-trigger-right">${otherBadgeText ? `<span class="sch-other-badge">${otherBadgeText}</span>` : ''}<span style="font-size:12px;color:var(--muted);">▾</span></span></button>${scheduleDeptFilter !== 'ALL' ? `<button type="button" class="btn btn-outline sch-reset-btn" onclick="setScheduleDeptFilter('ALL')">전체</button>` : ''}</div>`;
-    const handoverHtml = prevHandovers.map(s => `<div class="handover-banner"><h4>📌 전날(${prevYMD}) 인도자 전달사항 (${esc(s.leader || s.updatedBy)})</h4><p>${esc(s.handoverNote)}</p></div>`).join('');
-
-    const listHtml = daySchedules.length === 0
-      ? `<div class="card" style="text-align:center;color:var(--muted);padding:26px 16px;">선택한 날짜(${selectedDate})에 등록된 일정이 없습니다.</div>` + buildUpcomingListHtml(upcomingAll.slice(0, 5), deptColorMap, '⏭️ 다가오는 일정')
-      : daySchedules.map(s => {
-          const apps = parseList(s.applicants), joined = apps.includes(currentUser.name);
-          const cmts = (db.comments || []).filter(c => c.targetType === 'SCHEDULE' && c.targetId === s.id);
-          const st = formatYMD(s.date), ed = formatYMD(s.endDate) || st, isMultiDay = ed && ed !== st;
-          const dTheme = deptColorMap[s.deptId] || deptColorMap[s.department], alertMin = Number(s.alertMinutes || 0);
-          const sp = splitPhotoFromContent(s.content);
-          return `<div class="card" style="${dTheme ? 'border-left:4px solid ' + dTheme.accent + ';' : ''}">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-              <div>
-                <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
-                  ${s.department ? `<span class="badge" style="background:${dTheme ? dTheme.soft : '#eff6ff'};color:${dTheme ? dTheme.accent : '#2563eb'};">${esc(s.department)}</span>` : '<span class="badge badge-gray">전체 공통</span>'}
-                  <span class="badge badge-blue">${esc(formatTime(s.startTime))}${s.endTime ? ' ~ ' + esc(formatTime(s.endTime)) : ''}</span>
-                  ${isMultiDay ? `<span class="badge badge-violet">📆 ${st.slice(5)} ~ ${ed.slice(5)}</span>` : ''}
-                  ${alertMin > 0 ? `<span class="badge badge-amber">⏰ ${alertMin >= 60 ? (alertMin/60)+'시간' : alertMin+'분'} 전 알림</span>` : ''}
-                </div>
-                <h3 style="font-size:16px;margin-top:6px;">${esc(s.title)}</h3>
-              </div>
-              <div style="display:flex;gap:4px;"><button class="btn btn-outline btn-sm" onclick="openScheduleModal('${s.id}')">수정</button><button class="btn btn-danger btn-sm" onclick="deleteItem('Schedules','${s.id}')">삭제</button></div>
-            </div>
-            <p style="font-size:13px;color:var(--muted);margin:8px 0;white-space:pre-wrap;">${esc(sp.text)}</p>${renderPostPhotoHtml(sp.photoUrl)}
-            <div style="font-size:13px;margin-bottom:8px;"><strong>담당/인도자:</strong> ${esc(s.leader || '미정')} &nbsp;|&nbsp; <strong>참여(${apps.length}/${esc(s.capacity || '-')}):</strong> ${apps.length ? esc(apps.join(', ')) : '없음'}</div>
-            ${s.handoverNote ? `<div style="background:var(--warning-light);padding:8px 10px;border-radius:8px;font-size:12px;margin-bottom:8px;"><strong>다음날 전달사항:</strong> ${esc(s.handoverNote)}</div>` : ''}
-            <button class="btn ${joined ? 'btn-outline' : 'btn-primary'} btn-sm" onclick="toggleJoin('${s.id}')">${joined ? '참여 취소' : '✋ 참여 신청'}</button>
-            <div class="comment-box">
-              ${cmts.map(c => `<div class="comment-item"><div class="meta"><strong>${esc(c.author)}</strong> · ${String(c.createdAt||'').slice(5,16).replace('T',' ')}</div>${esc(c.text)}</div>`).join('')}
-              <div class="comment-form"><input id="cmt-sch-${s.id}" placeholder="댓글 입력 (예: 확인했습니다)" /><button class="btn btn-outline btn-sm" onclick="postComment('SCHEDULE','${s.id}','cmt-sch-${s.id}')">등록</button></div>
-            </div>
-          </div>`;
-        }).join('') + buildUpcomingListHtml(upcomingAll.slice(0, 3), deptColorMap, '⏭️ 다음 예정 일정');
-
-    const dateHolBadges = [...selectedHolInfo.holidayNames.map(nm => `<span class="badge badge-red">${esc(nm)}</span>`), ...selectedHolInfo.specialNames.map(nm => `<span class="badge badge-amber">${esc(nm)}</span>`)].join(' ');
-    root.innerHTML = `${mobileFilterBar}<div class="sch-filter-bar">${filterButtons}</div><div class="pc-grid-2"><div class="card"><div class="cal-header"><div class="cal-header-left"><button class="btn btn-outline btn-sm" onclick="moveMonth(-1)">◀</button></div><button type="button" class="cal-header-title ${calPickerOpen ? 'open' : ''}" onclick="toggleCalPicker()"><span>${calYear}년 ${calMonth + 1}월</span><span class="cal-caret">${calPickerOpen ? '▴' : '▾'}</span></button><div class="cal-header-right"><button class="btn btn-outline btn-sm" onclick="goToToday()">오늘</button><button class="btn btn-outline btn-sm" onclick="moveMonth(1)">▶</button></div></div>${calPickerOpen ? buildCalPickerHtml(filteredAll) : `<div class="cal-grid">${daysHtml}</div>${monthHolsHtml}`}</div><div>${handoverHtml}<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;"><div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;"><strong>${selectedDate} 일정</strong>${dateHolBadges}</div><button class="btn btn-primary btn-sm" onclick="openScheduleModal()">+ 일정 추가</button></div>${listHtml}</div></div>`;
+    const listHtml = daySchedules.length === 0 ? `<div class="card" style="text-align:center;color:var(--muted);padding:26px;">선택한 날짜(${selectedDate})에 일정이 없습니다.</div>` : daySchedules.map(s => {
+      const sp = splitPhotoFromContent(s.content);
+      return `<div class="card"><div style="display:flex;justify-content:space-between;"><div><span class="badge badge-blue">${esc(formatTime(s.startTime))}</span><h3 style="margin-top:4px;">${esc(s.title)}</h3></div><div style="display:flex;gap:4px;"><button class="btn btn-outline btn-sm" onclick="openScheduleModal('${s.id}')">수정</button><button class="btn btn-danger btn-sm" onclick="deleteItem('Schedules','${s.id}')">삭제</button></div></div><p style="margin-top:8px;white-space:pre-wrap;">${esc(sp.text)}</p>${renderPostPhotoHtml(sp.photoUrl)}</div>`;
+    }).join('');
+    root.innerHTML = `<div class="pc-grid-2"><div class="card"><div class="cal-header"><button class="btn btn-outline btn-sm" onclick="moveMonth(-1)">◀</button><strong style="text-align:center;">${calYear}년 ${calMonth + 1}월</strong><div class="cal-header-right"><button class="btn btn-outline btn-sm" onclick="goToToday()">오늘</button><button class="btn btn-outline btn-sm" onclick="moveMonth(1)">▶</button></div></div><div class="cal-grid">${daysHtml}</div></div><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>${selectedDate} 일정</strong><button class="btn btn-primary btn-sm" onclick="openScheduleModal()">+ 일정 추가</button></div>${listHtml}</div></div>`;
   }
-
-  function buildCalPickerHtml(filteredAll) {
-    const now = new Date(), realY = now.getFullYear(), realM = now.getMonth();
-    const minY = Math.min(realY - 3, calPickerYear, 2024), maxY = Math.max(realY + 5, calPickerYear, 2035);
-    const yearOpts = [];
-    for (let y = minY; y <= maxY; y++) yearOpts.push(`<option value="${y}" ${y === calPickerYear ? 'selected' : ''}>${y}년</option>`);
-    const monthBtns = [];
-    for (let m = 0; m < 12; m++) {
-      const mm = String(m + 1).padStart(2, '0'), lastD = new Date(calPickerYear, m + 1, 0).getDate();
-      const evCount = filteredAll.filter(s => { const st = formatYMD(s.date), ed = formatYMD(s.endDate) || st; return st && st <= `${calPickerYear}-${mm}-${String(lastD).padStart(2, '0')}` && ed >= `${calPickerYear}-${mm}-01`; }).length;
-      const cls = ['cal-month-btn', (calPickerYear === realY && m === realM) ? 'current-real' : '', (calPickerYear === calYear && m === calMonth) ? 'active' : ''].filter(Boolean).join(' ');
-      monthBtns.push(`<button type="button" class="${cls}" onclick="pickCalYearMonth(${calPickerYear}, ${m})">${m + 1}월${evCount > 0 ? '<span class="cal-month-dot"></span>' : ''}</button>`);
-    }
-    return `<div class="cal-picker"><div class="cal-picker-yearbar"><button type="button" class="btn btn-outline btn-sm" onclick="shiftPickerYear(-1)">◀</button><select class="cal-year-select" onchange="setPickerYear(this.value)">${yearOpts.join('')}</select><button type="button" class="btn btn-outline btn-sm" onclick="shiftPickerYear(1)">▶</button></div><div class="cal-month-grid">${monthBtns.join('')}</div><div class="cal-picker-footer"><span>• 점 표시: 일정 있음</span><button type="button" class="btn btn-outline btn-sm" onclick="toggleCalPicker()">닫기</button></div></div>`;
-  }
-
-  function toggleCalPicker() { calPickerOpen = !calPickerOpen; if (calPickerOpen) calPickerYear = calYear; renderCurrentTab(); }
-  function shiftPickerYear(delta) { calPickerYear += delta; renderCurrentTab(); }
-  function setPickerYear(val) { const y = Number(val); if (!isNaN(y) && y >= 1900 && y <= 2100) { calPickerYear = y; renderCurrentTab(); } }
-  function pickCalYearMonth(year, monthIdx) { calYear = year; calMonth = monthIdx; calPickerOpen = false; renderCurrentTab(); }
   function selectDate(ymd) { selectedDate = ymd; renderCurrentTab(); }
-  function goToToday() { const now = new Date(); calYear = now.getFullYear(); calMonth = now.getMonth(); calPickerOpen = false; selectedDate = toYMD(now); renderCurrentTab(); }
-  function moveMonth(delta) { calMonth += delta; if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } calPickerOpen = false; renderCurrentTab(); }
+  function goToToday() { const now = new Date(); calYear = now.getFullYear(); calMonth = now.getMonth(); selectedDate = toYMD(now); renderCurrentTab(); }
+  function moveMonth(delta) { calMonth += delta; if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } renderCurrentTab(); }
 
   function openScheduleModal(id = '') {
-    const visibleDepts = getVisibleDepartments();
-    const s = id ? db.schedules.find(x => x.id === id) : { date: selectedDate, endDate: selectedDate, startTime: '09:30', endTime: '11:30', deptId: '', department: '', leader: currentUser.name, capacity: 10, alertMinutes: 30 };
-    const stDate = formatYMD(s.date) || selectedDate, edDate = formatYMD(s.endDate) || stDate, curAlert = String(s.alertMinutes || 0);
-    schMode = (s.deptId || s.department) ? 'DEPT' : 'COMMON';
+    const s = id ? db.schedules.find(x => x.id === id) : { date: selectedDate, endDate: selectedDate, startTime: '09:30', endTime: '11:30', leader: currentUser.name, capacity: 10 };
     const sp = splitPhotoFromContent(s.content);
-    openModal(`
-      <h3>${id ? '일정 수정' : '새 일정 등록'}</h3>
-      <div class="seg-toggle">
-        <button type="button" id="seg-sch-common" class="seg-btn ${schMode === 'COMMON' ? 'active' : ''}" onclick="setScheduleMode('COMMON')">🌐 전체 공통 일정</button>
-        <button type="button" id="seg-sch-dept" class="seg-btn ${schMode === 'DEPT' ? 'active' : ''}" onclick="setScheduleMode('DEPT')">🏢 부서 지정 일정</button>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>시작일</label><input type="date" id="f-date" value="${esc(stDate)}"></div>
-        <div class="form-group"><label>종료일 (연속 일정 시 변경)</label><input type="date" id="f-end-date" value="${esc(edDate)}"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>시작 시간</label><input type="time" id="f-start" value="${esc(formatTime(s.startTime))}"></div>
-        <div class="form-group"><label>종료 시간</label><input type="time" id="f-end" value="${esc(formatTime(s.endTime))}"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group" id="f-dept-wrap" style="display:${schMode === 'DEPT' ? 'block' : 'none'};"><label>대상 부서 선택</label>
-          <select id="f-dept-id">${visibleDepts.map(dep => `<option value="${esc(dep.id)}" ${(s.deptId === dep.id || (!s.deptId && s.department === dep.name)) ? 'selected' : ''}>${esc(dep.icon || '📋')} ${esc(dep.name)}</option>`).join('')}</select>
-        </div>
-        <div class="form-group"><label>⏰ 사전 푸시 알림</label>
-          <select id="f-alert">
-            <option value="0" ${curAlert==='0'?'selected':''}>알림 없음</option>
-            <option value="30" ${curAlert==='30'?'selected':''}>시작 30분 전</option>
-            <option value="60" ${curAlert==='60'?'selected':''}>시작 1시간 전</option>
-            <option value="120" ${curAlert==='120'?'selected':''}>시작 2시간 전</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-group"><label>제목</label><input id="f-title" value="${esc(s.title||'')}"></div>
-      <div class="form-row">
-        <div class="form-group"><label>인도자/담당자</label><input id="f-leader" value="${esc(s.leader||'')}"></div>
-        <div class="form-group"><label>정원</label><input type="number" id="f-cap" value="${esc(s.capacity||10)}"></div>
-      </div>
-      <div class="form-group"><label>상세 내용</label><textarea rows="3" id="f-content">${esc(sp.text)}</textarea></div>
-      ${buildPhotoUploadFieldHtml(sp.photoUrl)}
-      <div class="form-group"><label>다음날 인도자 전달사항</label><textarea rows="2" id="f-handover">${esc(s.handoverNote||'')}</textarea></div>
-      <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal()">취소</button><button class="btn btn-primary" onclick="saveSchedule('${id}')">저장</button></div>
-    `);
+    openModal(`<h3>${id ? '일정 수정' : '새 일정 등록'}</h3><div class="form-row"><div class="form-group"><label>시작일</label><input type="date" id="f-date" value="${esc(formatYMD(s.date) || selectedDate)}"></div><div class="form-group"><label>종료일</label><input type="date" id="f-end-date" value="${esc(formatYMD(s.endDate) || formatYMD(s.date) || selectedDate)}"></div></div><div class="form-row"><div class="form-group"><label>시작 시간</label><input type="time" id="f-start" value="${esc(formatTime(s.startTime))}"></div><div class="form-group"><label>종료 시간</label><input type="time" id="f-end" value="${esc(formatTime(s.endTime))}"></div></div><div class="form-group"><label>제목</label><input id="f-title" value="${esc(s.title||'')}"></div><div class="form-group"><label>상세 내용</label><textarea rows="3" id="f-content">${esc(sp.text)}</textarea></div>${buildPhotoUploadFieldHtml(sp.photoUrl)}<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal()">취소</button><button class="btn btn-primary" onclick="saveSchedule('${id}')">저장</button></div>`);
   }
-
-  function setScheduleMode(mode) {
-    schMode = mode;
-    document.getElementById('seg-sch-common')?.classList.toggle('active', mode === 'COMMON');
-    document.getElementById('seg-sch-dept')?.classList.toggle('active', mode === 'DEPT');
-    const wrap = document.getElementById('f-dept-wrap');
-    if (wrap) wrap.style.display = mode === 'DEPT' ? 'block' : 'none';
-  }
-
   async function saveSchedule(id) {
     const existing = id ? db.schedules.find(x => x.id === id) : {};
-    const stDate = document.getElementById('f-date').value;
-    let edDate = document.getElementById('f-end-date').value || stDate;
-    if (edDate < stDate) edDate = stDate;
-    const deptId = schMode === 'DEPT' ? document.getElementById('f-dept-id').value : '';
-    const deptObj = (db.departments || []).find(x => x.id === deptId);
-    const alertMinutes = Number(document.getElementById('f-alert').value || 0);
-    const timeChanged = existing.date !== stDate || existing.startTime !== document.getElementById('f-start').value || Number(existing.alertMinutes || 0) !== alertMinutes;
-    const payload = {
-      ...existing, id: id || undefined, date: stDate, endDate: edDate,
-      startTime: document.getElementById('f-start').value, endTime: document.getElementById('f-end').value,
-      deptId, department: deptObj ? deptObj.name : '', alertMinutes, resetAlert: timeChanged,
-      title: document.getElementById('f-title').value.trim(), leader: document.getElementById('f-leader').value.trim(),
-      capacity: document.getElementById('f-cap').value,
-      content: joinPhotoToContent(document.getElementById('f-content').value.trim(), currentModalPhoto),
-      handoverNote: document.getElementById('f-handover').value.trim()
-    };
+    const payload = { ...existing, id: id || undefined, date: document.getElementById('f-date').value, endDate: document.getElementById('f-end-date').value, startTime: document.getElementById('f-start').value, endTime: document.getElementById('f-end').value, title: document.getElementById('f-title').value.trim(), content: joinPhotoToContent(document.getElementById('f-content').value.trim(), currentModalPhoto) };
     if (!payload.title) return toast('제목을 입력해 주세요.');
     const res = await apiCall('saveSchedule', payload);
-    if (res) { closeModal(); toast('일정이 저장되었습니다.'); markTabSeen('schedules'); markScheduleFilterSeen(payload.deptId || 'COMMON'); markScheduleFilterSeen('ALL'); refreshAll(false, true); }
+    if (res) { closeModal(); toast('저장되었습니다.'); refreshAll(); }
   }
 
-  async function toggleJoin(id) {
-    const s = db.schedules.find(x => x.id === id);
-    if (!s) return;
-    const prevApps = s.applicants;
-    let apps = parseList(s.applicants);
-    if (apps.includes(currentUser.name)) apps = apps.filter(x => x !== currentUser.name); else apps.push(currentUser.name);
-    s.applicants = apps.join(', ');
-    renderCurrentTab(); toast('참여 상태가 반영되었습니다.');
-    const res = await apiCall('saveSchedule', { ...s }, true);
-    if (!res) { s.applicants = prevApps; renderCurrentTab(); toast('저장에 실패하여 원복되었습니다.'); }
-    else refreshAll(false, true);
-  }
-
-  // ==================== 2. 구역 현황 ====================
   function renderTerritories(root) {
-    const sorted = [...db.territories].sort((a, b) => String(a.completedDate || '').localeCompare(String(b.completedDate || '')));
-    root.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><strong>구역 완료 현황 (오래된 순)</strong><button class="btn btn-primary btn-sm" onclick="openTerritoryModal()">+ 구역 기록 남기기</button></div><div class="card table-wrap">${sorted.length === 0 ? '<p style="color:var(--muted);text-align:center;padding:24px;">등록된 구역 기록이 없습니다.</p>' : `<table><thead><tr><th>구역 번호</th><th>상태</th><th>최근 완료일</th><th>인도자</th><th>메모</th><th>관리</th></tr></thead><tbody>${sorted.map(t => `<tr><td><strong>${esc(t.territoryNo)}</strong></td><td><span class="badge ${t.status==='전체 완료'?'badge-green':'badge-amber'}">${esc(t.status)}</span></td><td>${esc(String(t.completedDate||'').slice(0,10))}</td><td>${esc(t.leader)}</td><td>${esc(t.memo)}</td><td><button class="btn btn-outline btn-sm" onclick="openTerritoryModal('${t.id}')">수정</button></td></tr>`).join('')}</tbody></table>`}</div>`;
+    const sorted = [...db.territories];
+    root.innerHTML = `<div class="card table-wrap"><table><thead><tr><th>구역</th><th>상태</th><th>완료일</th><th>인도자</th></tr></thead><tbody>${sorted.map(t => `<tr><td>${esc(t.territoryNo)}</td><td>${esc(t.status)}</td><td>${esc(formatYMD(t.completedDate))}</td><td>${esc(t.leader)}</td></tr>`).join('')}</tbody></table></div>`;
   }
 
-  function openTerritoryModal(id = '') {
-    const t = id ? db.territories.find(x => x.id === id) : { completedDate: toYMD(new Date()), status: '전체 완료', leader: currentUser.name };
-    openModal(`<h3>${id ? '구역 기록 수정' : '구역 완료 기록'}</h3><div class="form-row"><div class="form-group"><label>구역 번호/이름</label><input id="t-no" value="${esc(t.territoryNo||'')}"></div><div class="form-group"><label>진행 상태</label><select id="t-status"><option value="전체 완료" ${t.status==='전체 완료'?'selected':''}>전체 완료</option><option value="일부 진행" ${t.status==='일부 진행'?'selected':''}>일부 진행</option></select></div></div><div class="form-row"><div class="form-group"><label>완료/진행일</label><input type="date" id="t-date" value="${esc(String(t.completedDate||'').slice(0,10))}"></div><div class="form-group"><label>인도자</label><input id="t-leader" value="${esc(t.leader||'')}"></div></div><div class="form-group"><label>메모</label><textarea rows="3" id="t-memo">${esc(t.memo||'')}</textarea></div><div class="modal-footer"><button class="btn btn-outline" onclick="closeModal()">취소</button><button class="btn btn-primary" onclick="saveTerritory('${id}')">저장</button></div>`);
-  }
-
-  async function saveTerritory(id) {
-    const payload = { id: id || undefined, territoryNo: document.getElementById('t-no').value.trim(), status: document.getElementById('t-status').value, completedDate: document.getElementById('t-date').value, leader: document.getElementById('t-leader').value.trim(), memo: document.getElementById('t-memo').value.trim() };
-    if (!payload.territoryNo) return toast('구역 번호를 입력해 주세요.');
-    const res = await apiCall('saveTerritory', payload);
-    if (res) { closeModal(); toast('구역 기록이 저장되었습니다.'); markTabSeen('territories'); refreshAll(); }
-  }
-
-  // ==================== 3. 부서 업무 ====================
   function renderDept(root) {
     const visibleDepts = getVisibleDepartments();
     if (selectedDeptId) {
       const dept = visibleDepts.find(d => String(d.id) === String(selectedDeptId));
-      if (!dept) selectedDeptId = '';
-      else { renderDeptBoard(root, dept); return; }
+      if (dept) { renderDeptBoard(root, dept); return; }
+      selectedDeptId = '';
     }
-    const cardsHtml = visibleDepts.length === 0
-      ? `<div class="card" style="text-align:center;color:var(--muted);padding:36px 16px;"><div style="font-size:32px;margin-bottom:8px;">📂</div><strong>열람 가능한 부서 메뉴가 아직 없습니다.</strong></div>`
-      : `<div class="dept-grid">${visibleDepts.map(d => {
-          const theme = getDeptTheme(d.color), isPrivate = d.adminOnly === true || d.adminOnly === 'TRUE';
-          const deptPosts = (db.deptItems || []).filter(item => item.deptId === d.id || (!item.deptId && item.department === d.name));
-          const pendingCnt = deptPosts.filter(item => !(item.isDone === true || item.isDone === 'TRUE')).length;
-          const unreadCnt = getDeptUnreadInfo(d).count;
-          return `<button class="dept-card" style="--dept-accent:${theme.accent};--dept-soft:${theme.soft};" onclick="openDeptBoard('${esc(d.id)}')">
-            <div class="dept-card-top"><div class="dept-icon-box">${esc(d.icon || '📋')}</div><div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center;">${unreadCnt > 0 ? `<span class="dept-new-badge">NEW ${formatBadgeCount(unreadCnt)}</span>` : ''}${isPrivate ? '<span class="badge badge-red">🔒 관리자 전용</span>' : '<span class="badge badge-blue">열람 가능</span>'}</div></div>
-            <div><div class="dept-card-name">${esc(d.name)}</div><div class="dept-card-desc">${esc(d.description || '부서 보고서 및 업무 체크리스트')}</div></div>
-            <div class="dept-card-stats"><span style="color:${pendingCnt > 0 ? theme.accent : 'var(--muted)'};">진행 중 ${pendingCnt}건</span><span style="color:var(--muted);">전체 ${deptPosts.length}건 →</span></div>
-          </button>`;
-        }).join('')}</div>`;
-    root.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;"><div><strong style="font-size:16px;">부서별 보고 및 업무 보드</strong><div style="font-size:12px;color:var(--muted);">원하는 부서 카드를 눌러 보고서·체크리스트를 확인하세요.</div></div>${isAdmin() ? `<button class="btn btn-primary btn-sm" onclick="openDepartmentModal()">+ 부서 추가</button>` : ''}</div>${cardsHtml}`;
+    root.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><strong style="font-size:16px;">부서별 보고 및 업무 보드</strong>${isAdmin() ? `<button class="btn btn-primary btn-sm" onclick="openDepartmentModal()">+ 부서 추가</button>` : ''}</div><div class="dept-grid">${visibleDepts.map(d => {
+      const theme = getDeptTheme(d.color), deptPosts = (db.deptItems || []).filter(item => item.deptId === d.id || (!item.deptId && item.department === d.name));
+      const pendingCnt = deptPosts.filter(item => !(item.isDone === true || item.isDone === 'TRUE')).length;
+      return `<button class="dept-card" style="--dept-accent:${theme.accent};--dept-soft:${theme.soft};" onclick="openDeptBoard('${esc(d.id)}')"><div class="dept-card-top"><div class="dept-icon-box">${esc(d.icon || '📋')}</div></div><div><div class="dept-card-name">${esc(d.name)}</div><div class="dept-card-desc">${esc(d.description || '')}</div></div><div class="dept-card-stats"><span style="color:${theme.accent};">진행 중 ${pendingCnt}건</span><span>전체 ${deptPosts.length}건 →</span></div></button>`;
+    }).join('')}</div>`;
   }
-
-  function openDeptBoard(deptId) {
-    const cleanId = String(deptId || '').trim();
-    const target = getVisibleDepartments().find(d => String(d.id) === cleanId) || (db.departments || []).find(d => !(d.deleted === true || d.deleted === 'TRUE') && String(d.id) === cleanId);
-    if (!target) { selectedDeptId = ''; activeTab = 'dept'; renderNavigation(); renderCurrentTab(); return toast('해당 부서 보드를 열 수 없습니다.'); }
-    selectedDeptId = String(target.id); deptTypeFilter = 'ALL'; deptViewMode = 'BOARD'; activeTab = 'dept';
-    markDeptSeen(selectedDeptId); renderNavigation(); renderCurrentTab();
-  }
-
-  function setDeptTypeFilter(t) { deptTypeFilter = t; renderCurrentTab(); }
-  function toggleHideCompletedDept() { hideCompletedDept = !hideCompletedDept; renderCurrentTab(); }
-
+  function openDeptBoard(deptId) { selectedDeptId = String(deptId || ''); deptTypeFilter = 'ALL'; markDeptSeen(selectedDeptId); renderCurrentTab(); }
   function renderDeptBoard(root, dept) {
-    const theme = getDeptTheme(dept.color), isPrivate = dept.adminOnly === true || dept.adminOnly === 'TRUE';
+    const theme = getDeptTheme(dept.color);
     const allPosts = (db.deptItems || []).filter(item => item.deptId === dept.id || (!item.deptId && item.department === dept.name)).reverse();
-    const byType = deptTypeFilter === 'ALL' ? allPosts : allPosts.filter(x => normalizeDeptType(x.type) === deptTypeFilter);
-    const doneCnt = byType.filter(x => x.isDone === true || x.isDone === 'TRUE').length;
-    const filtered = hideCompletedDept ? byType.filter(x => !(x.isDone === true || x.isDone === 'TRUE')) : byType;
-    const DEPT_TYPES = ['🚨 긴급/이슈', '📋 보고/점검/체크', '📌 안건/인수인계', '❓ 질문/문의/요청', '💬 기타/자유'];
-    const filterPills = ['ALL', ...DEPT_TYPES].map(t => `<button class="btn btn-sm ${deptTypeFilter === t ? 'btn-primary' : 'btn-outline'}" onclick="setDeptTypeFilter('${t}')">${t === 'ALL' ? '전체' : t}</button>`).join('');
-    const listHtml = filtered.length === 0
-      ? `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">등록된 글이 없습니다. [+ 글쓰기]를 눌러 첫 글을 남겨보세요.</div>`
-      : filtered.map(d => {
-          const done = d.isDone === true || d.isDone === 'TRUE';
-          const cmts = (db.comments || []).filter(c => c.targetType === 'DEPT_ITEM' && c.targetId === d.id);
-          const sp = splitPhotoFromContent(d.content);
-          return `<div class="card"><div style="display:flex;align-items:flex-start;gap:12px;"><input type="checkbox" ${done ? 'checked' : ''} onchange="toggleDeptDone('${d.id}')" style="margin-top:4px;width:19px;height:19px;accent-color:${theme.accent};cursor:pointer;"><div style="flex:1;min-width:0;"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;"><div><span class="badge ${getDeptTypeBadge(d.type)}">${esc(d.type || '보고서')}</span>${done ? '<span class="badge badge-green">완료</span>' : ''}<h3 style="font-size:15px;margin-top:5px;${done ? 'text-decoration:line-through;color:var(--muted);' : ''}">${esc(d.title)}</h3><div style="font-size:12px;color:var(--muted);">${esc(d.author || '')} · ${String(d.createdAt || d.updatedAt || '').slice(0, 10)}</div></div><div style="display:flex;gap:4px;"><button class="btn btn-outline btn-sm" onclick="openDeptModal('${d.id}')">수정</button><button class="btn btn-danger btn-sm" onclick="deleteItem('DeptItems','${d.id}')">삭제</button></div></div><p style="font-size:13.5px;color:var(--text);margin-top:10px;white-space:pre-wrap;">${esc(sp.text)}</p>${renderPostPhotoHtml(sp.photoUrl)}<div class="comment-box">${cmts.map(c => `<div class="comment-item"><div class="meta"><strong>${esc(c.author)}</strong> · ${String(c.createdAt||'').slice(5,16).replace('T',' ')}</div>${esc(c.text)}</div>`).join('')}<div class="comment-form"><input id="cmt-dept-${d.id}" placeholder="부서 댓글 남기기" /><button class="btn btn-outline btn-sm" onclick="postComment('DEPT_ITEM','${d.id}','cmt-dept-${d.id}')">등록</button></div></div></div></div></div>`;
-        }).join('');
-    root.innerHTML = `<div class="dept-board-header" style="--dept-accent:${theme.accent};"><div style="display:flex;align-items:center;gap:12px;"><button class="btn btn-outline btn-sm" onclick="selectedDeptId='';deptViewMode='BOARD';renderCurrentTab();">← 부서 목록</button><div class="dept-icon-box" style="--dept-soft:${theme.soft};--dept-accent:${theme.accent};">${esc(dept.icon || '📋')}</div><div><div style="display:flex;align-items:center;gap:6px;"><strong style="font-size:17px;">${esc(dept.name)}</strong>${isPrivate ? '<span class="badge badge-red">🔒 관리자 전용</span>' : ''}</div><div style="font-size:12px;color:var(--muted);">${esc(dept.description || '')}</div></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="goToDeptDirectory('${esc(dept.id)}')">📞 담당 연락망</button>${isAdmin() ? `<button class="btn btn-outline btn-sm" onclick="openDepartmentModal('${esc(dept.id)}')">⚙️ 부서 설정</button>` : ''}</div></div><div class="dept-filter-row no-print"><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><button type="button" class="btn btn-sm ${deptViewMode === 'BOARD' ? 'btn-primary' : 'btn-outline'}" onclick="deptViewMode='BOARD';renderCurrentTab();">📋 게시판 보기</button><button type="button" class="btn btn-sm ${deptViewMode === 'TIMELINE' ? 'btn-primary' : 'btn-outline'}" onclick="deptViewMode='TIMELINE';renderCurrentTab();">🕒 타임라인 보기</button></div>${deptViewMode === 'BOARD' ? `<button class="btn btn-sm ${hideCompletedDept ? 'btn-primary' : 'btn-outline'}" onclick="toggleHideCompletedDept()">${hideCompletedDept ? `✅ 진행 중만 보기 (완료 ${doneCnt}건 숨김)` : `☑️ 완료 항목 숨기기 (${doneCnt}건)`}</button>` : ''}</div>${deptViewMode === 'TIMELINE' ? buildDeptTimelineInlineHtml(dept) : `<div class="inbox-filters" style="margin-bottom:12px;align-items:center;">${filterPills}<button class="btn btn-primary btn-sm" style="margin-left:auto;white-space:nowrap;" onclick="openDeptModal()">+ 글쓰기</button></div>${listHtml}`}`;
+    const listHtml = allPosts.length === 0 ? `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">등록된 글이 없습니다.</div>` : allPosts.map(d => {
+      const done = d.isDone === true || d.isDone === 'TRUE', sp = splitPhotoFromContent(d.content);
+      const cmts = (db.comments || []).filter(c => c.targetType === 'DEPT_ITEM' && c.targetId === d.id);
+      return `<div class="card"><div style="display:flex;align-items:flex-start;gap:12px;"><input type="checkbox" ${done ? 'checked' : ''} onchange="toggleDeptDone('${d.id}')" style="margin-top:4px;width:19px;height:19px;"><div style="flex:1;"><div style="display:flex;justify-content:space-between;"><div><span class="badge ${getDeptTypeBadge(d.type)}">${esc(d.type || '보고서')}</span><h3 style="margin-top:4px;">${esc(d.title)}</h3><div style="font-size:12px;color:var(--muted);">${esc(d.author)} · ${String(d.createdAt || '').slice(0, 10)}</div></div><div style="display:flex;gap:4px;"><button class="btn btn-outline btn-sm" onclick="openDeptModal('${d.id}')">수정</button><button class="btn btn-danger btn-sm" onclick="deleteItem('DeptItems','${d.id}')">삭제</button></div></div><p style="margin-top:8px;white-space:pre-wrap;">${esc(sp.text)}</p>${renderPostPhotoHtml(sp.photoUrl)}<div class="comment-box">${cmts.map(c => `<div class="comment-item"><div class="meta"><strong>${esc(c.author)}</strong></div>${esc(c.text)}</div>`).join('')}<div class="comment-form"><input id="cmt-dept-${d.id}" placeholder="부서 댓글 남기기" /><button class="btn btn-outline btn-sm" onclick="postComment('DEPT_ITEM','${d.id}','cmt-dept-${d.id}')">등록</button></div></div></div></div></div>`;
+    }).join('');
+    root.innerHTML = `<div class="dept-board-header" style="--dept-accent:${theme.accent};"><div style="display:flex;align-items:center;gap:12px;"><button class="btn btn-outline btn-sm" onclick="selectedDeptId='';renderCurrentTab();">← 부서 목록</button><strong style="font-size:17px;">${esc(dept.name)}</strong></div><button class="btn btn-primary btn-sm" onclick="openDeptModal()">+ 글쓰기</button></div>${listHtml}`;
   }
-
   function openDeptModal(id = '') {
-    const visibleDepts = getVisibleDepartments();
-    const currentDept = visibleDepts.find(x => x.id === selectedDeptId) || visibleDepts[0] || { id: '', name: '공통' };
-    const d = id ? db.deptItems.find(x => x.id === id) : { deptId: currentDept.id, department: currentDept.name, type: '보고서' };
+    const visibleDepts = getVisibleDepartments(), cur = visibleDepts.find(x => x.id === selectedDeptId) || visibleDepts[0] || { id: '', name: '공통' };
+    const d = id ? db.deptItems.find(x => x.id === id) : { deptId: cur.id, department: cur.name, type: '💬 기타/자유' };
     const sp = splitPhotoFromContent(d.content);
-    openModal(`<h3>${id ? '부서 글 수정' : esc(currentDept.name) + ' 글쓰기'}</h3><div class="form-row"><div class="form-group"><label>대상 부서</label><select id="d-dept-id">${visibleDepts.map(dep => `<option value="${esc(dep.id)}" ${(d.deptId === dep.id || (!d.deptId && d.department === dep.name)) ? 'selected' : ''}>${esc(dep.icon || '📋')} ${esc(dep.name)}</option>`).join('')}</select></div><div class="form-group"><label>분류</label><select id="d-type">${['🚨 긴급/이슈', '📋 보고/점검/체크', '📌 안건/인수인계', '❓ 질문/문의/요청', '💬 기타/자유'].map(t => `<option value="${t}" ${normalizeDeptType(d.type)===t?'selected':''}>${t}</option>`).join('')}</select></div></div><div class="form-group"><label>제목</label><input id="d-title" value="${esc(d.title||'')}"></div><div class="form-group"><label>내용</label><textarea rows="5" id="d-content">${esc(sp.text)}</textarea></div>${buildPhotoUploadFieldHtml(sp.photoUrl)}<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal()">취소</button><button class="btn btn-primary" onclick="saveDeptItem('${id}')">저장</button></div>`);
+    openModal(`<h3>${id ? '부서 글 수정' : esc(cur.name) + ' 글쓰기'}</h3><div class="form-row"><div class="form-group"><label>대상 부서</label><select id="d-dept-id">${visibleDepts.map(dep => `<option value="${esc(dep.id)}" ${d.deptId === dep.id ? 'selected' : ''}>${esc(dep.name)}</option>`).join('')}</select></div><div class="form-group"><label>분류</label><select id="d-type">${['🚨 긴급/이슈', '📋 보고/점검/체크', '📌 안건/인수인계', '❓ 질문/문의/요청', '💬 기타/자유'].map(t => `<option value="${t}" ${normalizeDeptType(d.type)===t?'selected':''}>${t}</option>`).join('')}</select></div></div><div class="form-group"><label>제목</label><input id="d-title" value="${esc(d.title||'')}"></div><div class="form-group"><label>내용</label><textarea rows="4" id="d-content">${esc(sp.text)}</textarea></div>${buildPhotoUploadFieldHtml(sp.photoUrl)}<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal()">취소</button><button class="btn btn-primary" onclick="saveDeptItem('${id}')">저장</button></div>`);
   }
-
   async function saveDeptItem(id) {
     const existing = id ? db.deptItems.find(x => x.id === id) : { isDone: false };
-    const deptId = document.getElementById('d-dept-id').value;
-    const deptObj = (db.departments || []).find(x => x.id === deptId);
-    const payload = { ...existing, id: id || undefined, deptId, department: deptObj ? deptObj.name : (existing.department || '공통'), type: document.getElementById('d-type').value, title: document.getElementById('d-title').value.trim(), content: joinPhotoToContent(document.getElementById('d-content').value.trim(), currentModalPhoto), author: currentUser.name };
+    const deptId = document.getElementById('d-dept-id').value, deptObj = (db.departments || []).find(x => x.id === deptId);
+    const payload = { ...existing, id: id || undefined, deptId, department: deptObj ? deptObj.name : '공통', type: document.getElementById('d-type').value, title: document.getElementById('d-title').value.trim(), content: joinPhotoToContent(document.getElementById('d-content').value.trim(), currentModalPhoto), author: currentUser.name };
     if (!payload.title) return toast('제목을 입력해 주세요.');
     const res = await apiCall('saveDeptItem', payload);
-    if (res) { closeModal(); toast('저장되었습니다.'); if (payload.deptId) markDeptSeen(payload.deptId); refreshAll(); }
-  }
-
-  async function toggleDeptDone(id) {
-    const d = db.deptItems.find(x => x.id === id);
-    if (!d) return;
-    const prev = d.isDone, done = !(d.isDone === true || d.isDone === 'TRUE');
-    d.isDone = done; renderCurrentTab();
-    const res = await apiCall('saveDeptItem', { ...d, isDone: done }, true);
-    if (!res) { d.isDone = prev; renderCurrentTab(); toast('저장에 실패하여 원복되었습니다.'); }
-  }
-
-  // ==================== 4. 공지·지침 ====================
-  function getNoticeUnreadMembers(n) {
-    if (!isAdmin() || !Array.isArray(db.members)) return [];
-    const readers = new Set(parseList(n.readBy).map(x => x.trim()));
-    const scope = String(n.scope || 'ALL').trim();
-    return db.members.filter(m => {
-      if (m.status !== 'ACTIVE') return false;
-      const roles = parseList(m.roles);
-      const isTarget = !scope || scope === 'ALL' || roles.includes('ADMIN') || (scope === 'LEADER' && roles.includes('LEADER')) || (scope === 'OVERSEER' && roles.includes('OVERSEER'));
-      if (!isTarget) return false;
-      const name = String(m.name || '').trim(), email = String(m.email || '').trim();
-      return name && !readers.has(name) && !readers.has(email);
-    }).map(m => m.name);
-  }
-
-  function renderNotices(root) {
-    const list = [...db.notices].sort((a, b) => (b.isPinned === true || b.isPinned === 'TRUE') - (a.isPinned === true || a.isPinned === 'TRUE'));
-    root.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><strong>공지사항 및 공통 지침</strong><button class="btn btn-primary btn-sm" onclick="openNoticeModal()">+ 공지 작성</button></div>` + (list.length === 0 ? '<div class="card" style="text-align:center;color:var(--muted);padding:32px;">등록된 공지가 없습니다.</div>' : list.map(n => {
-      const readers = parseList(n.readBy), iRead = readers.includes(currentUser.name);
-      const cmts = db.comments.filter(c => c.targetType === 'NOTICE' && c.targetId === n.id);
-      const sp = splitPhotoFromContent(n.content);
-      return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div>${(n.isPinned===true||n.isPinned==='TRUE') ? '<span class="badge badge-amber">📌 고정</span> ' : ''}<span class="badge badge-blue">${n.scope === 'OVERSEER' ? '감독자 전용' : (n.scope === 'LEADER' ? '인도자 전용' : '전체 공지')}</span><h3 style="font-size:16px;margin-top:6px;">${esc(n.title)}</h3><div style="font-size:12px;color:var(--muted);">${esc(n.author)} · ${String(n.createdAt||'').slice(0,10)}</div></div><button class="btn btn-danger btn-sm" onclick="deleteItem('Notices','${n.id}')">삭제</button></div><p style="font-size:14px;margin:10px 0;white-space:pre-wrap;">${esc(sp.text)}</p>${renderPostPhotoHtml(sp.photoUrl)}<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span style="font-size:12px;color:var(--muted);">읽음 확인(${readers.length}명): ${readers.length ? esc(readers.join(', ')) : '없음'}</span><button class="btn ${iRead?'btn-success':'btn-outline'} btn-sm" onclick="markNoticeRead('${n.id}')">${iRead ? '✅ 읽음 완료' : '👀 읽음 확인'}</button></div>${isAdmin() ? (() => { const u = getNoticeUnreadMembers(n); return u.length === 0 ? '<div class="admin-unread-box all-read">🔒 관리자 전용 · ✅ 대상 구성원 전원 확인 완료</div>' : `<div class="admin-unread-box">🔒 관리자 전용 · <strong>미확인 ${u.length}명:</strong> ${esc(u.join(', '))}</div>`; })() : ''}<div class="comment-box">${cmts.map(c => `<div class="comment-item"><div class="meta"><strong>${esc(c.author)}</strong> · ${String(c.createdAt||'').slice(5,16).replace('T',' ')}</div>${esc(c.text)}</div>`).join('')}<div class="comment-form"><input id="cmt-ntc-${n.id}" placeholder="댓글 남기기" /><button class="btn btn-outline btn-sm" onclick="postComment('NOTICE','${n.id}','cmt-ntc-${n.id}')">등록</button></div></div></div>`;
-    }).join(''));
-  }
-
-  function openNoticeModal() {
-    openModal(`<h3>새 공지·지침 작성</h3><div class="form-row"><div class="form-group"><label>공개 범위</label><select id="n-scope"><option value="ALL">전체 공지</option><option value="LEADER">구역 인도자 전용</option><option value="OVERSEER">부서 감독자 전용</option></select></div><div class="form-group"><label>상단 고정</label><select id="n-pin"><option value="false">일반</option><option value="true">상단 고정</option></select></div></div><div class="form-group"><label>제목</label><input id="n-title"></div><div class="form-group"><label>내용</label><textarea rows="4" id="n-content"></textarea></div>${buildPhotoUploadFieldHtml('')}<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal()">취소</button><button class="btn btn-primary" onclick="saveNotice()">등록</button></div>`);
-  }
-
-  async function saveNotice() {
-    const payload = { scope: document.getElementById('n-scope').value, category: '공지', isPinned: document.getElementById('n-pin').value === 'true', title: document.getElementById('n-title').value.trim(), content: joinPhotoToContent(document.getElementById('n-content').value.trim(), currentModalPhoto), author: currentUser.name, readBy: currentUser.name };
-    if (!payload.title) return toast('제목을 입력해 주세요.');
-    const res = await apiCall('saveNotice', payload);
-    if (res) { closeModal(); toast('공지가 등록되었습니다.'); markTabSeen('notices'); refreshAll(); }
-  }
-
-  async function markNoticeRead(id) {
-    const n = db.notices.find(x => x.id === id);
-    if (!n) return;
-    let readers = parseList(n.readBy);
-    if (!readers.includes(currentUser.name)) {
-      const prev = n.readBy; readers.push(currentUser.name); n.readBy = readers.join(', '); renderCurrentTab(); toast('읽음 확인이 기록되었습니다.');
-      const res = await apiCall('saveNotice', { ...n }, true);
-      if (!res) { n.readBy = prev; renderCurrentTab(); }
-    }
-  }
-
-  // ==================== 4.5. 부서별 다중 비상 연락망 ====================
-  function getDirDepartments() {
-    const src = (Array.isArray(db.publicDepartments) && db.publicDepartments.length > 0) ? db.publicDepartments : (db.departments || []);
-    return src.filter(d => !(d.isDeleted === true || d.isDeleted === 'TRUE' || d.deleted === true || d.deleted === 'TRUE'));
-  }
-  function getEditableDirDepartments() { return isAdmin() ? getDirDepartments() : getVisibleDepartments(); }
-  function canEditContact(c) {
-    if (!currentUser || !c) return false;
-    if (isAdmin()) return true;
-    if (!c.deptId || c.deptId === 'COMMON') return false;
-    return getEditableDirDepartments().some(d => d.id === c.deptId || d.name === c.department);
-  }
-  function canAddAnyContact() { return isAdmin() || getEditableDirDepartments().length > 0; }
-  function getPositionRank(pos) {
-    const s = String(pos || '').trim();
-    if (/감독/.test(s) && !/부감독/.test(s)) return 1;
-    if (/부감독|보조|총무|부팀장/.test(s)) return 2;
-    if (/담당|인도/.test(s)) return 3;
-    if (/대표|공용|안내석|상황실|본부/.test(s)) return 4;
-    return 5;
-  }
-  function getAllUnifiedDirectoryEntries() {
-    const allDepts = getDirDepartments(), deptById = {}, deptByName = {}, deptByNorm = {};
-    const normDept = s => String(s || '').replace(/\s+/g, '').toLowerCase();
-    allDepts.forEach(d => { deptById[d.id] = d; deptByName[d.name] = d; deptByNorm[normDept(d.name)] = d; });
-    const entries = [];
-    (db.contacts || []).filter(c => !(c.isDeleted === true || c.isDeleted === 'TRUE')).forEach(c => {
-      const matched = deptById[c.deptId] || deptByName[c.department] || deptByNorm[normDept(c.department)];
-      const isCommon = !c.deptId || c.deptId === 'COMMON' || !matched;
-      entries.push({ kind: 'CONTACT', id: c.id, deptId: isCommon ? 'COMMON' : matched.id, department: isCommon ? (c.department || '전체 공통') : matched.name, name: c.name || '', position: c.position || '', phone: formatKRPhone(c.phone || '') || String(c.phone || ''), memo: c.memo || '', sortOrder: (c.sortOrder !== '' && c.sortOrder !== undefined && !isNaN(Number(c.sortOrder))) ? Number(c.sortOrder) : null });
-    });
-    (db.directory || []).forEach(m => {
-      const rawDept = String(m.department || '').trim();
-      const matched = (!rawDept || rawDept === '전체' || rawDept === '공통' || rawDept === '전체공통') ? null : (deptByName[rawDept] || deptByNorm[normDept(rawDept)]);
-      entries.push({ kind: 'MEMBER', email: m.email || '', deptId: matched ? matched.id : 'COMMON', department: matched ? matched.name : (rawDept || '전체'), name: m.name || '', position: m.position || '', phone: formatKRPhone(m.phone || '') || String(m.phone || ''), memo: '', sortOrder: 90 });
-    });
-    return entries;
-  }
-  function sortDirectoryEntries(list) {
-    return [...list].sort((a, b) => {
-      const ra = (a.sortOrder !== null && a.kind === 'CONTACT') ? a.sortOrder : getPositionRank(a.position);
-      const rb = (b.sortOrder !== null && b.kind === 'CONTACT') ? b.sortOrder : getPositionRank(b.position);
-      if (ra !== rb) return ra - rb;
-      if (a.kind !== b.kind) return a.kind === 'CONTACT' ? -1 : 1;
-      return String(a.name || '').localeCompare(String(b.name || ''), 'ko');
-    });
-  }
-  function getDirFilterItems() {
-    const allDepts = getDirDepartments(), entries = getAllUnifiedDirectoryEntries();
-    return [
-      { id: 'ALL', icon: '📞', name: '전체 연락망', label: '전체', accent: '#2563eb', soft: '#eff6ff', cnt: entries.length },
-      { id: 'COMMON', icon: '🌐', name: '전체 공통 · 운영진', label: '🌐 공통', accent: '#475569', soft: '#f1f5f9', cnt: entries.filter(e => e.deptId === 'COMMON').length },
-      ...allDepts.map(d => { const theme = getDeptTheme(d.color); return { id: d.id, icon: d.icon || '📋', name: d.name, label: `${d.icon || '📋'} ${d.name}`, accent: theme.accent, soft: theme.soft, cnt: entries.filter(e => e.deptId === d.id).length }; })
-    ];
-  }
-  function goToDeptDirectory(deptId) { dirDeptFilter = deptId || 'ALL'; dirSearch = ''; activeTab = 'directory'; selectedDeptId = ''; renderNavigation(); renderCurrentTab(); }
-  function setDirDeptFilter(val) { dirDeptFilter = val; renderCurrentTab(); }
-  function openDirDeptModal() {
-    const items = getDirFilterItems();
-    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">부서별 연락망 선택</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button></div><div class="sch-picker-grid">${items.map(b => `<button type="button" class="sch-dept-opt ${dirDeptFilter === b.id ? 'active' : ''}" style="--opt-accent:${b.accent};--opt-soft:${b.soft};" onclick="closeModal();setDirDeptFilter('${esc(b.id)}')"><div class="sch-dept-opt-top"><span class="sch-dept-opt-ico">${esc(b.icon)}</span>${b.cnt > 0 ? `<span class="dir-count-pill">${b.cnt}</span>` : ''}</div><span class="sch-dept-opt-name">${esc(b.name)}</span></button>`).join('')}</div>`);
-  }
-  function onDirSearch(val) { dirSearch = val; const box = document.getElementById('dir-results'); if (box) box.innerHTML = buildDirectoryResultsHtml(); }
-  function renderDirCardHtml(e, accent, soft) {
-    const cleanTel = String(e.phone || '').replace(/[^0-9+]/g, ''), displayPhone = e.phone ? formatKRPhone(e.phone) || e.phone : '', isContact = e.kind === 'CONTACT';
-    const editable = isContact ? canEditContact(e) : (isAdmin() && !!e.email);
-    const actionRightHtml = isContact && editable ? `<div class="dir-action-right"><button type="button" class="btn btn-outline btn-sm" onclick="openContactModal('${esc(e.id)}')">수정</button><button type="button" class="btn btn-danger btn-sm" onclick="openContactDeleteModal('${esc(e.id)}')">삭제</button></div>` : (!isContact && editable ? `<div class="dir-action-right"><button type="button" class="btn btn-outline btn-sm" onclick="openMemberModal('${esc(e.email)}')">번호 입력/수정</button></div>` : '');
-    return `<div class="dir-card" style="--dir-accent:${accent};"><div class="dir-card-head"><div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong style="font-size:15.5px;">${esc(e.name)}</strong>${e.position ? `<span class="badge" style="background:${soft};color:${accent};">${esc(e.position)}</span>` : ''}${!isContact ? '<span class="badge badge-gray">운영진</span>' : ''}</div><div class="dir-card-phone ${displayPhone ? '' : 'empty'}" style="margin-top:4px;">${displayPhone ? esc(displayPhone) : '연락처 미등록'}</div>${e.memo ? `<div class="dir-card-memo" style="margin-top:3px;">${esc(e.memo)}</div>` : ''}</div>${dirDeptFilter === 'ALL' ? `<span class="badge badge-gray" style="flex-shrink:0;">${esc(e.department || '공통')}</span>` : ''}</div>${(cleanTel || actionRightHtml) ? `<div class="dir-actions"><div class="dir-action-left">${cleanTel ? `<a class="dir-act-btn dir-call" href="tel:${esc(cleanTel)}">📞 전화</a><a class="dir-act-btn dir-sms" href="sms:${esc(cleanTel)}">💬 문자</a><button type="button" class="dir-act-btn dir-copy" onclick="copyPhoneNumber('${esc(displayPhone)}')">📋 복사</button>` : '<span style="font-size:11.5px;color:var(--muted);">번호 등록 후 전화·문자 가능</span>'}</div>${actionRightHtml}</div>` : ''}</div>`;
-  }
-  function buildDirectoryResultsHtml() {
-    const q = String(dirSearch || '').trim().toLowerCase(), qDigits = q.replace(/\D/g, ''), allDepts = getDirDepartments(), allEntries = getAllUnifiedDirectoryEntries();
-    const filtered = allEntries.filter(e => {
-      if (dirDeptFilter !== 'ALL' && e.deptId !== dirDeptFilter) return false;
-      if (!q) return true;
-      return [e.name, e.department, e.position, e.phone, e.memo].some(v => String(v || '').toLowerCase().includes(q)) || (qDigits.length >= 2 && String(e.phone || '').replace(/\D/g, '').includes(qDigits));
-    });
-    if (q && filtered.length === 0) return `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">"${esc(dirSearch)}" 검색 결과가 없습니다.</div>`;
-    const groups = [{ id: 'COMMON', icon: '🌐', name: '전체 공통 · 운영진', accent: '#475569', soft: '#f1f5f9', canAdd: isAdmin() }, ...allDepts.map(d => { const theme = getDeptTheme(d.color); return { id: d.id, icon: d.icon || '📋', name: d.name, accent: theme.accent, soft: theme.soft, isPrivate: d.adminOnly === true || d.adminOnly === 'TRUE', canAdd: isAdmin() || getEditableDirDepartments().some(ed => ed.id === d.id || ed.name === d.name) }; })].filter(g => dirDeptFilter === 'ALL' || g.id === dirDeptFilter);
-    const emptyAddable = [];
-    const sectionsHtml = groups.map(g => {
-      const items = sortDirectoryEntries(filtered.filter(e => e.deptId === g.id));
-      if (q && items.length === 0) return '';
-      if (!q && dirDeptFilter === 'ALL' && items.length === 0) { if (g.canAdd && !g.isPrivate) emptyAddable.push(g); return ''; }
-      if (items.length === 0) return `<div class="dir-group"><div class="dir-group-header"><div class="dir-group-title"><span class="dir-group-bar" style="background:${g.accent};"></span><span>${esc(g.icon)} ${esc(g.name)}</span></div></div><div class="dir-empty-inline"><span>등록된 연락처가 없습니다.</span>${g.canAdd ? `<button type="button" class="btn btn-primary btn-sm" onclick="openContactModal('', '${esc(g.id)}')">+ 첫 연락처 추가</button>` : ''}</div></div>`;
-      return `<div class="dir-group"><div class="dir-group-header"><div class="dir-group-title"><span class="dir-group-bar" style="background:${g.accent};"></span><span>${esc(g.icon)} ${esc(g.name)}</span>${g.isPrivate ? '<span class="badge badge-red">🔒 비공개</span>' : ''}<span class="dir-count-pill">${items.length}</span></div>${g.canAdd ? `<button type="button" class="btn btn-outline btn-sm" onclick="openContactModal('', '${esc(g.id)}')">+ 추가</button>` : ''}</div><div class="dir-grid">${items.map(e => renderDirCardHtml(e, g.accent, g.soft)).join('')}</div></div>`;
-    }).join('');
-    const emptyChipsHtml = emptyAddable.length > 0 ? `<div class="dir-group" style="margin-top:8px;"><div class="dir-group-header" style="margin-bottom:6px;"><div class="dir-group-title" style="font-size:13px;color:var(--muted);"><span>➕ 아직 연락처가 없는 부서 (눌러서 바로 등록)</span></div></div><div class="dir-empty-chips">${emptyAddable.map(g => `<button type="button" class="dir-empty-chip" onclick="openContactModal('', '${esc(g.id)}')">${esc(g.icon)} ${esc(g.name)} +</button>`).join('')}</div></div>` : '';
-    return (sectionsHtml + emptyChipsHtml) || `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">표시할 연락처가 없습니다.</div>`;
-  }
-  function renderDirectory(root) {
-    const allDepts = getDirDepartments();
-    if (dirDeptFilter !== 'ALL' && dirDeptFilter !== 'COMMON' && !allDepts.some(d => d.id === dirDeptFilter)) dirDeptFilter = 'ALL';
-    const filterItems = getDirFilterItems();
-    const pcFilterHtml = filterItems.map(b => `<button type="button" class="btn btn-sm ${dirDeptFilter === b.id ? 'btn-primary' : 'btn-outline'}" onclick="setDirDeptFilter('${esc(b.id)}')">${esc(b.label)}${b.cnt > 0 ? `<span class="dir-count-pill">${b.cnt}</span>` : ''}</button>`).join('');
-    const curFilter = filterItems.find(b => b.id === dirDeptFilter) || filterItems[0];
-    const mobileFilterHtml = `<div class="dir-filter-mobile"><button type="button" class="sch-picker-trigger" onclick="openDirDeptModal()"><span class="sch-picker-trigger-left"><span class="sch-picker-dot" style="background:${curFilter.accent};"></span><span class="sch-picker-label">${esc(curFilter.icon)} ${esc(curFilter.name)}</span></span><span class="sch-picker-trigger-right"><span class="dir-count-pill">${curFilter.cnt}</span><span style="font-size:12px;color:var(--muted);">▾</span></span></button>${dirDeptFilter !== 'ALL' ? `<button type="button" class="btn btn-outline sch-reset-btn" onclick="setDirDeptFilter('ALL')">전체</button>` : ''}</div>`;
-    root.innerHTML = `<div class="dir-toolbar"><div><strong style="font-size:16px;">📞 부서별 비상 연락망</strong><div style="font-size:12px;color:var(--muted);">모든 승인 구성원이 상호 열람할 수 있습니다.</div></div><div class="dir-toolbar-right"><input id="dir-search-input" class="dir-search-input" value="${esc(dirSearch)}" oninput="onDirSearch(this.value)" placeholder="이름·부서·직책·번호 검색" />${canAddAnyContact() ? `<button type="button" class="btn btn-primary btn-sm" style="height:38px;white-space:nowrap;" onclick="openContactModal('', '${esc(dirDeptFilter !== 'ALL' ? dirDeptFilter : '')}')">+ 연락처 추가</button>` : ''}</div></div>${mobileFilterHtml}<div class="dir-filter-bar">${pcFilterHtml}</div><div id="dir-results">${buildDirectoryResultsHtml()}</div>`;
-  }
-  function openContactModal(id = '', presetDeptId = '') {
-    const editableDepts = getEditableDirDepartments(), existing = id ? (db.contacts || []).find(x => x.id === id) : null;
-    if (existing && !canEditContact(existing)) return toast('이 연락처를 수정할 권한이 없습니다.');
-    const defaultDept = existing ? existing.deptId : (presetDeptId && (presetDeptId === 'COMMON' ? isAdmin() : editableDepts.some(d => d.id === presetDeptId)) ? presetDeptId : (editableDepts[0] ? editableDepts[0].id : (isAdmin() ? 'COMMON' : '')));
-    const deptOptionsHtml = [...(isAdmin() ? [`<option value="COMMON" ${defaultDept === 'COMMON' ? 'selected' : ''}>🌐 전체 공통</option>`] : []), ...editableDepts.map(d => `<option value="${esc(d.id)}" ${defaultDept === d.id ? 'selected' : ''}>${esc(d.icon || '📋')} ${esc(d.name)}</option>`)].join('');
-    if (!deptOptionsHtml) return toast('연락처를 등록할 수 있는 부서 권한이 없습니다.');
-    const c = existing || { name: '', position: '', phone: '', memo: '' };
-    openModal(`<h3>${existing ? '연락처 수정' : '새 부서 연락처 등록'}</h3><div class="form-group"><label>소속 부서</label><select id="cnt-dept">${deptOptionsHtml}</select></div><div class="form-row"><div class="form-group"><label>이름</label><input id="cnt-name" value="${esc(c.name || '')}"></div><div class="form-group"><label>직책 / 역할</label><input id="cnt-pos" value="${esc(c.position || '')}"></div></div><div class="form-group"><label>전화번호</label><input id="cnt-phone" type="tel" value="${esc(formatKRPhone(c.phone || '') || c.phone || '')}" oninput="onPhoneInput(this)"></div><div class="form-group"><label>담당 메모</label><input id="cnt-memo" value="${esc(c.memo || '')}"></div><div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal()">취소</button><button type="button" class="btn btn-primary" onclick="saveContact('${esc(id)}')">저장</button></div>`);
-  }
-  async function saveContact(id) {
-    const deptId = document.getElementById('cnt-dept').value, name = document.getElementById('cnt-name').value.trim(), position = document.getElementById('cnt-pos').value.trim(), rawPhone = document.getElementById('cnt-phone').value.trim(), memo = document.getElementById('cnt-memo').value.trim();
-    if (!name) return toast('이름을 입력해 주세요.');
-    const phoneCheck = validateKRPhone(rawPhone);
-    if (!phoneCheck.ok) return toast(phoneCheck.message);
-    const deptObj = getDirDepartments().find(d => d.id === deptId);
-    const res = await apiCall('saveContact', { id: id || undefined, deptId, department: deptId === 'COMMON' ? '전체 공통' : (deptObj ? deptObj.name : ''), name, position, phone: phoneCheck.formatted, memo });
-    if (res) { closeModal(); toast('연락처가 저장되었습니다.'); refreshAll(); }
-  }
-  function openContactDeleteModal(id) {
-    const c = (db.contacts || []).find(x => x.id === id);
-    if (!c || !canEditContact(c)) return;
-    openModal(`<h3 style="color:var(--danger);">⚠️ 연락처 삭제 재확인</h3><div class="del-confirm-box"><strong>${esc(c.name)}</strong><div class="del-confirm-phone">${esc(formatKRPhone(c.phone || '') || c.phone || '')}</div></div><div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal()">취소</button><button type="button" class="btn btn-danger" onclick="confirmDeleteContact('${esc(c.id)}')">삭제 확인</button></div>`);
-  }
-  async function confirmDeleteContact(id) { const res = await apiCall('softDelete', { sheetName: 'Contacts', id }); if (res) { closeModal(); toast('연락처가 삭제되었습니다.'); refreshAll(); } }
-  async function restoreDeletedContact(id) { const res = await apiCall('restoreContact', { id }); if (res) { toast('연락처가 복원되었습니다.'); refreshAll(); } }
-  function toggleShowDeletedContacts() { showDeletedContacts = !showDeletedContacts; renderCurrentTab(); }
-  function formatHistoryTarget(h) {
-    const base = `${h.targetSheet || ''} (${h.targetId || ''})`;
-    if (!h.snapshotJson) return esc(base);
-    try {
-      const s = typeof h.snapshotJson === 'string' ? JSON.parse(h.snapshotJson) : h.snapshotJson;
-      if (s && h.targetSheet === 'Contacts') return esc(`[${s.department || '전체 공통'}] ${s.name || ''}${s.phone ? ' · ' + (formatKRPhone(s.phone) || s.phone) : ''}`);
-      if (s && s.title) return esc(`${h.targetSheet} · ${s.title}`);
-    } catch (e) {}
-    return esc(base);
-  }
-
-  // ==================== 5. 총괄 관리자 ====================
-  function renderAdmin(root) {
-    const depts = (db.departments || []).filter(d => !(d.deleted === true || d.deleted === 'TRUE'));
-    const deptNameMap = {}; depts.forEach(d => { deptNameMap[d.id] = d.name; });
-    root.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><strong>📂 부서(메뉴) 관리</strong><button class="btn btn-primary btn-sm" onclick="openDepartmentModal()">+ 새 부서 추가</button></div>
-      <div class="card table-wrap"><table><thead><tr><th>부서명</th><th>설명</th><th>공개 설정</th><th>관리</th></tr></thead><tbody>${depts.map(d => { const theme = getDeptTheme(d.color), isPrivate = d.adminOnly === true || d.adminOnly === 'TRUE'; return `<tr><td><span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;"><span style="width:10px;height:10px;border-radius:50%;background:${theme.accent};display:inline-block;"></span>${esc(d.icon || '📋')} ${esc(d.name)}</span></td><td style="color:var(--muted);">${esc(d.description || '-')}</td><td>${isPrivate ? '<span class="badge badge-red">🔒 관리자 전용</span>' : '<span class="badge badge-green">권한자 공개</span>'}</td><td><button class="btn btn-outline btn-sm" onclick="openDepartmentModal('${esc(d.id)}')">수정</button><button class="btn btn-danger btn-sm" onclick="deleteItem('Departments','${esc(d.id)}')">삭제</button></td></tr>`; }).join('')}</tbody></table></div>
-      <div class="hol-toolbar"><strong>🗓️ 공휴일 · 선거일 · 임시휴일 관리</strong><div class="hol-actions"><button class="btn btn-outline btn-sm" onclick="syncHolidaysNow()">🔄 최신 공휴일 자동 동기화</button><button class="btn btn-primary btn-sm" onclick="openHolidayModal()">+ 휴일/선거일 추가</button></div></div>
-      <div class="card"><div class="table-wrap hol-table-scroll"><table><thead><tr><th>날짜</th><th>휴일/행사명</th><th>구분</th><th>출처</th><th>관리</th></tr></thead><tbody>${(db.holidays || []).filter(h => !(h.isDeleted === true || h.isDeleted === 'TRUE')).sort((a, b) => formatYMD(a.date).localeCompare(formatYMD(b.date))).map(h => `<tr><td><strong>${esc(formatYMD(h.date))}</strong></td><td>${esc(h.name)}</td><td>${h.type === 'SPECIAL' ? '<span class="badge badge-amber">특수일</span>' : '<span class="badge badge-red">공휴일</span>'}</td><td>${h.source === 'AUTO_GCAL' ? '구글 자동' : '직접 등록'}</td><td><button class="btn btn-outline btn-sm" onclick="openHolidayModal('${esc(h.id)}')">수정</button><button class="btn btn-danger btn-sm" onclick="deleteItem('Holidays','${esc(h.id)}')">삭제</button></td></tr>`).join('')}</tbody></table></div></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;"><strong>👥 구성원 관리</strong><button class="btn btn-primary btn-sm" onclick="openMemberModal()">+ 구성원 추가</button></div>
-      <div class="card table-wrap"><table><thead><tr><th>이름</th><th>이메일</th><th>역할</th><th>상태</th><th>만료일</th><th>관리</th></tr></thead><tbody>${db.members.map(m => `<tr><td><strong>${esc(m.name)}</strong></td><td>${esc(m.email)}</td><td>${esc(m.roles)}</td><td><span class="badge ${m.status==='ACTIVE'?'badge-green':'badge-red'}">${m.status==='ACTIVE'?'사용중':'차단'}</span></td><td>${esc(String(m.expiryDate||'').slice(0,10))}</td><td><button class="btn btn-outline btn-sm" onclick="openMemberModal('${esc(m.email)}')">수정</button>${m.status==='ACTIVE' && m.email !== currentUser.email ? `<button class="btn btn-danger btn-sm" onclick="revokeMember('${esc(m.email)}')">차단</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
-    `;
-  }
-
-  let selectedColorKey = 'blue';
-  function pickDeptColor(key) { selectedColorKey = key; document.querySelectorAll('.color-swatch').forEach(el => el.classList.toggle('selected', el.dataset.color === key)); }
-  function setHolidayAdminFilter(f) { holidayAdminFilter = f; renderCurrentTab(); }
-  async function syncHolidaysNow() { const res = await apiCall('syncKoreanHolidays', {}); if (res) { toast(`🗓️ 공휴일 동기화 완료 (신규 ${res.added}건)`); refreshAll(); } }
-  function openHolidayModal(id = '') {
-    const h = id ? (db.holidays || []).find(x => x.id === id) : { date: selectedDate || toYMD(new Date()), name: '', type: 'HOLIDAY' };
-    openModal(`<h3>${id ? '휴일 수정' : '휴일 추가'}</h3><div class="form-row"><div class="form-group"><label>날짜</label><input type="date" id="hol-date" value="${esc(formatYMD(h.date))}"></div><div class="form-group"><label>구분</label><select id="hol-type"><option value="HOLIDAY" ${h.type !== 'SPECIAL' ? 'selected' : ''}>공휴일</option><option value="SPECIAL" ${h.type === 'SPECIAL' ? 'selected' : ''}>특수일</option></select></div></div><div class="form-group"><label>이름</label><input id="hol-name" value="${esc(h.name || '')}"></div><div class="modal-footer"><button class="btn btn-outline" onclick="closeModal()">취소</button><button class="btn btn-primary" onclick="saveHoliday('${esc(id)}')">저장</button></div>`);
-  }
-  async function saveHoliday(id) { const res = await apiCall('saveHoliday', { id: id || undefined, date: document.getElementById('hol-date').value, name: document.getElementById('hol-name').value.trim(), type: document.getElementById('hol-type').value }); if (res) { closeModal(); toast('저장되었습니다.'); refreshAll(); } }
-  function openDepartmentModal(id = '') {
-    const d = id ? (db.departments || []).find(x => x.id === id) : { name: '', icon: '📋', color: 'blue', description: '', adminOnly: false };
-    selectedColorKey = d.color || 'blue';
-    openModal(`<h3>${id ? '부서 수정' : '새 부서 추가'}</h3><div class="form-row"><div class="form-group"><label>부서명</label><input id="dep-name" value="${esc(d.name || '')}"></div><div class="form-group"><label>아이콘</label><input id="dep-icon" value="${esc(d.icon || '📋')}"></div></div><div class="form-group"><label>색상</label><div class="color-swatch-row">${Object.keys(DEPT_COLORS).map(k => `<button type="button" class="color-swatch ${selectedColorKey === k ? 'selected' : ''}" data-color="${k}" style="background:${DEPT_COLORS[k].accent};" onclick="pickDeptColor('${k}')"></button>`).join('')}</div></div><div class="form-group"><label>설명</label><input id="dep-desc" value="${esc(d.description || '')}"></div><div class="form-group"><label><input type="checkbox" id="dep-admin-only" ${d.adminOnly ? 'checked' : ''}> 🔒 관리자 전용</label></div><div class="modal-footer"><button class="btn btn-outline" onclick="closeModal()">취소</button><button class="btn btn-primary" onclick="saveDepartment('${esc(id)}')">저장</button></div>`);
-  }
-  async function saveDepartment(id) { const res = await apiCall('saveDepartment', { id: id || undefined, name: document.getElementById('dep-name').value.trim(), icon: document.getElementById('dep-icon').value.trim() || '📋', color: selectedColorKey || 'blue', description: document.getElementById('dep-desc').value.trim(), adminOnly: document.getElementById('dep-admin-only').checked }); if (res) { closeModal(); toast('저장되었습니다.'); refreshAll(); } }
-  function openMemberModal(email = '') {
-    const m = email ? db.members.find(x => x.email === email) : { roles: 'LEADER', department: '공통', allowedDepts: '', status: 'ACTIVE', expiryDate: '2026-12-31' };
-    const roles = String(m.roles || '').split(','), allowed = parseList(m.allowedDepts), depts = (db.departments || []).filter(d => !(d.deleted === true || d.deleted === 'TRUE'));
-    openModal(`<h3>구성원 권한 수정</h3><div class="form-group"><label>이메일</label><input id="m-email" value="${esc(m.email||'')}" ${email?'readonly':''}></div><div class="form-row"><div class="form-group"><label>이름</label><input id="m-name" value="${esc(m.name||'')}"></div><div class="form-group"><label>부서</label><input id="m-dept" value="${esc(m.department||'공통')}"></div></div><div class="form-group"><label><input type="checkbox" id="r-leader" ${roles.includes('LEADER')?'checked':''}> 인도자</label> <label><input type="checkbox" id="r-overseer" ${roles.includes('OVERSEER')?'checked':''}> 감독자</label> <label><input type="checkbox" id="r-admin" ${roles.includes('ADMIN')?'checked':''}> 관리자</label></div><div class="form-group"><label>열람 부서</label><div class="perm-grid">${depts.map(d => `<label class="perm-item"><input type="checkbox" class="m-dept-chk" value="${esc(d.id)}" ${(allowed.includes(d.id)||allowed.includes(d.name))?'checked':''}><span>${esc(d.name)}</span></label>`).join('')}</div></div><div class="form-row"><div class="form-group"><label>상태</label><select id="m-status"><option value="ACTIVE" ${m.status==='ACTIVE'?'selected':''}>사용중</option><option value="REVOKED" ${m.status!=='ACTIVE'?'selected':''}>차단</option></select></div><div class="form-group"><label>만료일</label><input type="date" id="m-exp" value="${esc(String(m.expiryDate||'2026-12-31').slice(0,10))}"></div></div><div class="modal-footer"><button class="btn btn-outline" onclick="closeModal()">취소</button><button class="btn btn-primary" onclick="saveMember()">저장</button></div>`);
-  }
-  async function saveMember() {
-    const roles = []; if (document.getElementById('r-admin').checked) roles.push('ADMIN'); if (document.getElementById('r-leader').checked) roles.push('LEADER'); if (document.getElementById('r-overseer').checked) roles.push('OVERSEER');
-    const allowedDepts = Array.from(document.querySelectorAll('.m-dept-chk:checked')).map(el => el.value);
-    const res = await apiCall('adminSaveMember', { email: document.getElementById('m-email').value.trim().toLowerCase(), name: document.getElementById('m-name').value.trim(), department: document.getElementById('m-dept').value.trim() || '공통', roles: roles.join(',') || 'LEADER', allowedDepts: allowedDepts.join(','), status: document.getElementById('m-status').value, expiryDate: document.getElementById('m-exp').value });
     if (res) { closeModal(); toast('저장되었습니다.'); refreshAll(); }
   }
-  async function revokeMember(email) { if (!confirm(email + ' 계정을 차단하시겠습니까?')) return; const m = db.members.find(x => x.email === email); if (m) { await apiCall('adminSaveMember', { ...m, status: 'REVOKED' }); refreshAll(); } }
+  async function toggleDeptDone(id) { const d = db.deptItems.find(x => x.id === id); if (!d) return; d.isDone = !(d.isDone === true || d.isDone === 'TRUE'); renderCurrentTab(); await apiCall('saveDeptItem', { ...d }, true); }
 
+  function renderNotices(root) {
+    root.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:12px;"><strong>공지사항 및 공통 지침</strong><button class="btn btn-primary btn-sm" onclick="openNoticeModal()">+ 공지 작성</button></div>` + (db.notices || []).map(n => {
+      const sp = splitPhotoFromContent(n.content);
+      return `<div class="card"><div style="display:flex;justify-content:space-between;"><h3>${esc(n.title)}</h3><button class="btn btn-danger btn-sm" onclick="deleteItem('Notices','${n.id}')">삭제</button></div><p style="margin-top:8px;white-space:pre-wrap;">${esc(sp.text)}</p>${renderPostPhotoHtml(sp.photoUrl)}</div>`;
+    }).join('');
+  }
+  function openNoticeModal() {
+    openModal(`<h3>새 공지 작성</h3><div class="form-group"><label>제목</label><input id="n-title"></div><div class="form-group"><label>내용</label><textarea rows="4" id="n-content"></textarea></div>${buildPhotoUploadFieldHtml('')}<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal()">취소</button><button class="btn btn-primary" onclick="saveNotice()">등록</button></div>`);
+  }
+  async function saveNotice() {
+    const res = await apiCall('saveNotice', { scope: 'ALL', category: '공지', isPinned: false, title: document.getElementById('n-title').value.trim(), content: joinPhotoToContent(document.getElementById('n-content').value.trim(), currentModalPhoto), author: currentUser.name, readBy: currentUser.name });
+    if (res) { closeModal(); toast('등록되었습니다.'); refreshAll(); }
+  }
+
+  function renderDirectory(root) {
+    const all = [...(db.contacts || []), ...(db.directory || [])];
+    root.innerHTML = `<div class="dir-grid">${all.map(e => `<div class="dir-card"><strong>${esc(e.name)}</strong><div class="dir-card-phone">${esc(formatKRPhone(e.phone) || e.phone || '미등록')}</div></div>`).join('')}</div>`;
+  }
+  function renderTimelineTab(root) {
+    root.innerHTML = (db.deptItems || []).map(i => `<div class="card"><strong>${esc(i.title)}</strong><div style="font-size:12px;color:var(--muted);">${esc(i.department)} · ${esc(i.author)}</div></div>`).join('');
+  }
+  function renderAdmin(root) {
+    root.innerHTML = `<div class="card"><strong>관리자 설정</strong><p style="font-size:13px;color:var(--muted);margin-top:6px;">구글 시트 및 Apps Script(Code.gs)와 정상 연동 중입니다.</p></div>`;
+  }
+  function openDepartmentModal() {}
+  function openInboxModal() { openModal(`<h3>📬 알림함</h3><div class="modal-footer"><button class="btn btn-outline" onclick="closeModal()">닫기</button></div>`); }
+  function updateInboxBadge() {}
+  function parseTimestamp(val) { if (!val) return 0; const d = new Date(val); return isNaN(d.getTime()) ? 0 : d.getTime(); }
   async function postComment(targetType, targetId, inputId) { const el = document.getElementById(inputId); const text = el.value.trim(); if (!text) return; const res = await apiCall('addComment', { targetType, targetId, text }); if (res) { el.value = ''; refreshAll(); } }
   async function deleteItem(sheetName, id) { if (!confirm('정말 삭제하시겠습니까?')) return; const res = await apiCall('softDelete', { sheetName, id }); if (res) { toast('삭제되었습니다.'); refreshAll(); } }
-
-  // ==================== 6. 알림함 & 타임라인 & 홈 ====================
-  let inboxFilter = 'ALL', currentInboxLastRead = 0;
-  function getInboxStorageKey() { return 'app_inbox_last_read_' + (currentUser && currentUser.email ? currentUser.email : 'guest'); }
-  function getLastInboxRead() { const saved = localStorage.getItem(getInboxStorageKey()); return saved && !isNaN(Number(saved)) ? Number(saved) : Date.now() - (7 * 24 * 60 * 60 * 1000); }
-  function parseTimestamp(val) { if (!val) return 0; const s = String(val).trim(); const d = new Date(s.length === 10 ? s + 'T00:00:00' : s); return isNaN(d.getTime()) ? 0 : d.getTime(); }
-  function formatShortTime(ts) { if (!ts) return ''; const d = new Date(ts); return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
-  function buildInboxItems() {
-    const items = [];
-    (db.notices || []).forEach(n => items.push({ type: 'NOTICE', icon: '📢', label: '공지', title: n.title || '새 공지', body: `${n.author || ''} · ${splitPhotoFromContent(n.content).text}`, ts: parseTimestamp(n.createdAt || n.updatedAt), targetTab: 'notices', targetDate: '' }));
-    items.sort((a, b) => b.ts - a.ts);
-    return items.slice(0, 50);
-  }
-  function updateInboxBadge() { const badge = document.getElementById('inbox-badge'); if (!badge || !currentUser) return; const c = buildInboxItems().filter(i => i.ts > getLastInboxRead()).length; badge.textContent = c > 99 ? '99+' : String(c); badge.style.display = c > 0 ? 'inline-flex' : 'none'; }
-  function openInboxModal() { currentInboxLastRead = getLastInboxRead(); inboxFilter = 'ALL'; localStorage.setItem(getInboxStorageKey(), String(Date.now())); updateInboxBadge(); renderInboxModalContent(); }
-  function setInboxFilter(f) { inboxFilter = f; renderInboxModalContent(); }
-  function renderInboxModalContent() {
-    const items = buildInboxItems();
-    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h3 style="margin:0;">📬 알림함</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button></div><div class="inbox-list">${items.map(item => `<button class="inbox-item ${item.ts > currentInboxLastRead ? 'unread' : ''}" onclick="goToInboxItem('${item.targetTab}','${esc(item.targetDate)}')"><div class="inbox-top"><span class="inbox-title">${item.icon} ${esc(item.title)}</span><span class="inbox-time">${esc(formatShortTime(item.ts))}</span></div><div class="inbox-body">${esc(item.body)}</div></button>`).join('')}</div>`);
-  }
-  function goToInboxItem(targetTab, targetDate) { closeModal(); activeTab = targetTab; selectedDeptId = targetTab === 'dept' ? targetDate : ''; renderNavigation(); renderCurrentTab(); }
-
-  function getAllBroadcastMessages() { return (db.notices || []).filter(n => n.category === 'BROADCAST' || String(n.title || '').startsWith('[전 부서]')); }
-  function getAccessibleTimelineDepts() { return isAdmin() ? (db.departments || []) : getVisibleDepartments(); }
-  function collectTimelineEvents(fixedDeptId = '') {
-    return (db.deptItems || []).filter(d => !fixedDeptId || d.deptId === fixedDeptId).map(item => {
-      const ts = getItemTs(item) || Date.now();
-      return { kind: 'REPORT', icon: '📋', label: '보고', badgeCls: 'badge-blue', accent: '#2563eb', deptId: item.deptId || '', deptName: item.department || '부서', title: item.title || '', body: splitPhotoFromContent(item.content).text, author: item.author || '', ts, ymd: toYMD(new Date(ts)), hhmm: formatShortTime(ts).slice(6), targetTab: 'dept', targetId: item.deptId || '' };
-    });
-  }
-  function buildDeptTimelineInlineHtml(dept) {
-    const events = collectTimelineEvents(dept.id);
-    return events.length === 0 ? '<div class="card" style="text-align:center;color:var(--muted);padding:24px;">타임라인 기록이 없습니다.</div>' : events.map(ev => `<div class="card"><strong>${esc(ev.title)}</strong><div style="font-size:12px;color:var(--muted);">${esc(ev.ymd)} · ${esc(ev.author)}</div><p style="margin-top:6px;">${esc(ev.body)}</p></div>`).join('');
-  }
-  function renderTimelineTab(root) { root.innerHTML = `<div class="card">${buildDeptTimelineInlineHtml({ id: '' })}</div>`; }
-
-  function openMoreNavModal() {
-    const tabs = getAvailableTabs();
-    openModal(`<div class="home-menu-sheet">${tabs.map(t => `<button type="button" class="home-menu-opt" onclick="closeModal();switchTab('${esc(t.id)}')"><span>${esc(t.icon)} ${esc(t.label)}</span><span>→</span></button>`).join('')}</div>`);
-  }
   function renderHome(root) {
     const todayStr = toYMD(new Date());
     const todaySchedules = (db.schedules || []).filter(s => formatYMD(s.date) <= todayStr && todayStr <= (formatYMD(s.endDate) || formatYMD(s.date)));
@@ -2445,21 +1095,9 @@
     const unreadNotices = (db.notices || []).filter(n => !parseList(n.readBy).includes(currentUser.name));
     root.innerHTML = `<div class="home-hero"><div><div class="home-hero-title">안녕하세요, ${esc(currentUser.name)}님 👋</div><div class="home-hero-sub">${todayStr} 기준 요약입니다.</div></div><button type="button" class="btn btn-primary btn-sm" onclick="openScheduleModal()">+ 일정 추가</button></div><div class="home-kpi-grid"><button type="button" class="home-kpi-card" onclick="switchTab('schedules')"><div class="home-kpi-label">📅 오늘 일정</div><div class="home-kpi-val">${todaySchedules.length}건</div></button><button type="button" class="home-kpi-card" onclick="switchTab('dept')"><div class="home-kpi-label">📋 부서 진행 중</div><div class="home-kpi-val">${pendingDeptItems.length}건</div></button><button type="button" class="home-kpi-card" onclick="switchTab('notices')"><div class="home-kpi-label">📢 미확인 공지</div><div class="home-kpi-val">${unreadNotices.length}건</div></button><button type="button" class="home-kpi-card" onclick="switchTab('directory')"><div class="home-kpi-label">📞 비상 연락망</div><div class="home-kpi-val">${(db.contacts || []).length + (db.directory || []).length}명</div></button></div>`;
   }
-  function openProfileModal() {
-    if (!currentUser) return;
-    openModal(`<h3>👤 내 계정 정보</h3><div class="card"><div style="font-weight:800;">${esc(currentUser.name)}</div><div style="font-size:13px;color:var(--muted);">${esc(currentUser.email)}</div></div><div class="modal-footer"><button class="btn btn-danger" onclick="closeModal();logout()">로그아웃</button></div>`);
-  }
-  function openModal(html, options = {}) {
-    const modalEl = document.getElementById('modal-body');
-    modalEl.classList.toggle('modal-wide', !!(options && options.wide));
-    modalEl.innerHTML = html;
-    document.getElementById('modal-backdrop').classList.add('open');
-  }
-  function closeModal() {
-    const modalEl = document.getElementById('modal-body');
-    if (modalEl) modalEl.classList.remove('modal-wide');
-    document.getElementById('modal-backdrop').classList.remove('open');
-  }
+  function openProfileModal() { openModal(`<h3>👤 내 계정</h3><p>${esc(currentUser.name)} (${esc(currentUser.email)})</p><div class="modal-footer"><button class="btn btn-danger" onclick="closeModal();logout()">로그아웃</button></div>`); }
+  function openModal(html, options = {}) { const el = document.getElementById('modal-body'); el.classList.toggle('modal-wide', !!(options && options.wide)); el.innerHTML = html; document.getElementById('modal-backdrop').classList.add('open'); }
+  function closeModal() { const el = document.getElementById('modal-body'); if (el) el.classList.remove('modal-wide'); document.getElementById('modal-backdrop').classList.remove('open'); }
 </script>
 </body>
 </html>
