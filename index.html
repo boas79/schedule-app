@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="통합 일정 관리" />
   <meta name="theme-color" content="#2563eb" />
   <title>통합 일정·구역·부서 관리</title>
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2693/2693507.png" />
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
@@ -2293,7 +2293,7 @@
         toast('이 브라우저에서는 푸시 알림을 지원하지 않습니다.');
         return;
       }
-      const reg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+      const reg = await navigator.serviceWorker.register('./firebase-messaging-sw.js');
       const token = await firebaseMessaging.getToken({
         vapidKey: VAPID_KEY,
         serviceWorkerRegistration: reg
