@@ -741,9 +741,16 @@
     return out;
   }
 
+  function isSafeHttpUrl(u) {
+    const s = String(u || '').trim();
+    return /^https?:\/\//i.test(s);
+  }
+
   function renderPostFilesHtml(files) {
     if (!files || !files.length) return '';
-    return `<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">${files.map(f =>
+    const safeFiles = files.filter(f => f && isSafeHttpUrl(f.url));
+    if (!safeFiles.length) return '';
+    return `<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">${safeFiles.map(f =>
       `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);color:var(--primary);font-size:13px;font-weight:700;text-decoration:none;width:fit-content;max-width:100%;">📄 ${esc(f.name || '첨부 문서')} ↗</a>`
     ).join('')}</div>`;
   }
@@ -1053,7 +1060,10 @@
   }
   function handleCredentialResponse(response) { idToken = response.credential; sessionStorage.setItem('app_id_token', idToken); refreshAll(true); }
   function logout(reason) {
-    idToken = ''; currentUser = null; sessionStorage.clear(); localStorage.clear();
+    idToken = ''; currentUser = null;
+    sessionStorage.removeItem('app_id_token');
+    localStorage.removeItem('app_cache_db');
+    localStorage.removeItem('app_cache_user');
     document.getElementById('app-screen').style.display = 'none';
     document.getElementById('login-screen').style.display = 'flex';
     const errEl = document.getElementById('login-error');
@@ -1475,7 +1485,20 @@
     if (!payload.title) return toast('제목을 입력해 주세요.');
     const res = await apiCall('saveSchedule', payload); if (res) { closeModal(); toast('일정이 저장되었습니다.'); markTabSeen('schedules'); markScheduleFilterSeen(payload.deptId || 'COMMON'); markScheduleFilterSeen('ALL'); refreshAll(false, true); }
   }
-  async function toggleJoin(id) { const s = db.schedules.find(x => x.id === id); if (!s) return; const prev = s.applicants; let apps = parseList(s.applicants); if (apps.includes(currentUser.name)) apps = apps.filter(x => x !== currentUser.name); else apps.push(currentUser.name); s.applicants = apps.join(', '); renderCurrentTab(); const res = await apiCall('saveSchedule', { ...s }, true); if (!res) { s.applicants = prev; renderCurrentTab(); } else refreshAll(false, true); }
+  const _inFlightActions = {};
+  async function toggleJoin(id) {
+    const key = 'join_' + id;
+    if (_inFlightActions[key]) return;
+    const s = db.schedules.find(x => x.id === id); if (!s) return;
+    _inFlightActions[key] = true;
+    try {
+      const prev = s.applicants; let apps = parseList(s.applicants);
+      if (apps.includes(currentUser.name)) apps = apps.filter(x => x !== currentUser.name); else apps.push(currentUser.name);
+      s.applicants = apps.join(', '); renderCurrentTab();
+      const res = await apiCall('saveSchedule', { ...s }, true);
+      if (!res) { s.applicants = prev; renderCurrentTab(); } else { refreshAll(false, true); }
+    } finally { delete _inFlightActions[key]; }
+  }
 
   // ==================== 2. 구역 현황 ====================
   function renderTerritories(root) {
@@ -1531,7 +1554,17 @@
     if (!payload.title) return toast('제목을 입력해 주세요.');
     const res = await apiCall('saveDeptItem', payload); if (res) { closeModal(); toast('저장되었습니다.'); if (payload.deptId) markDeptSeen(payload.deptId); refreshAll(); }
   }
-  async function toggleDeptDone(id) { const d = db.deptItems.find(x => x.id === id); if (!d) return; const prev = d.isDone; d.isDone = !(d.isDone === true || d.isDone === 'TRUE'); renderCurrentTab(); const res = await apiCall('saveDeptItem', { ...d, isDone: d.isDone }, true); if (!res) { d.isDone = prev; renderCurrentTab(); } }
+  async function toggleDeptDone(id) {
+    const key = 'done_' + id;
+    if (_inFlightActions[key]) return;
+    const d = db.deptItems.find(x => x.id === id); if (!d) return;
+    _inFlightActions[key] = true;
+    try {
+      const prev = d.isDone; d.isDone = !(d.isDone === true || d.isDone === 'TRUE'); renderCurrentTab();
+      const res = await apiCall('saveDeptItem', { ...d, isDone: d.isDone }, true);
+      if (!res) { d.isDone = prev; renderCurrentTab(); }
+    } finally { delete _inFlightActions[key]; }
+  }
 
   // ==================== 4. 공지·지침 ====================
   function getNoticeUnreadMembers(n) {
