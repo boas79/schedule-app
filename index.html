@@ -1711,28 +1711,230 @@
   async function postComment(targetType, targetId, inputId) { const el = document.getElementById(inputId); const text = el.value.trim(); if (!text) return; const res = await apiCall('addComment', { targetType, targetId, text }); if (res) { el.value = ''; if (targetType === 'DEPT_ITEM' && selectedDeptId) markDeptSeen(selectedDeptId); refreshAll(); } }
   async function deleteItem(sheetName, id) { if (!confirm('정말 삭제하시겠습니까? (첨부된 사진도 휴지통으로 정리됩니다)')) return; const res = await apiCall('softDelete', { sheetName, id }); if (res) { toast('삭제되었습니다.'); refreshAll(); } }
 
-  // ==================== 6. 알림함 ====================
-  let inboxFilter = 'ALL', currentInboxLastRead = 0;
-  function getInboxStorageKey() { return 'app_inbox_last_read_' + (currentUser && currentUser.email ? currentUser.email : 'guest'); }
-  function getLastInboxRead() { const saved = localStorage.getItem(getInboxStorageKey()); return saved && !isNaN(Number(saved)) ? Number(saved) : Date.now() - (7 * 24 * 60 * 60 * 1000); }
+  // ==================== 6. 알림함 (즉시 보기·첨부 열기·바로 답변·확인·처리 완료) ====================
+  let inboxFilter = 'UNRESOLVED';
+  let inboxExpandedKey = '';
+
+  function getInboxDoneStorageKey() {
+    return 'app_inbox_done_v1_' + (currentUser && currentUser.email ? currentUser.email : 'guest');
+  }
+  function loadInboxDoneMap() {
+    try {
+      const raw = localStorage.getItem(getInboxDoneStorageKey());
+      const parsed = raw ? JSON.parse(raw) : {};
+      return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (e) { return {}; }
+  }
+  function saveInboxDoneMap(map) {
+    try { localStorage.setItem(getInboxDoneStorageKey(), JSON.stringify(map)); } catch (e) {}
+  }
+  function isInboxItemDone(key) {
+    const map = loadInboxDoneMap();
+    return !!map[key];
+  }
+  function toggleInboxItemDone(key, ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    const map = loadInboxDoneMap();
+    if (map[key]) {
+      delete map[key];
+      toast('미확인·미처리 상태로 되돌렸습니다.');
+    } else {
+      map[key] = Date.now();
+      toast('✅ 확인·처리 완료되었습니다.');
+    }
+    saveInboxDoneMap(map);
+    updateInboxBadge();
+    renderInboxModalContent();
+  }
+  function toggleInboxExpand(key) {
+    inboxExpandedKey = (inboxExpandedKey === key) ? '' : key;
+    renderInboxModalContent();
+  }
   function parseTimestamp(val) { if (!val) return 0; const s = String(val).trim(); const d = new Date(s.length === 10 ? s + 'T00:00:00' : s); return isNaN(d.getTime()) ? 0 : d.getTime(); }
   function formatShortTime(ts) { if (!ts) return ''; const d = new Date(ts); return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+
   function buildInboxItems() {
     const items = [];
-    (db.notices || []).forEach(n => items.push({ type: 'NOTICE', icon: '📢', label: '공지', title: n.title || '새 공지', body: `${n.author || ''} · ${splitPhotoFromContent(n.content).text}`, ts: parseTimestamp(n.createdAt || n.updatedAt), targetTab: 'notices', targetDate: '' }));
-    if (hasRole('LEADER')) (db.schedules || []).forEach(s => items.push({ type: 'SCHEDULE', icon: '📅', label: '일정', title: `${String(s.date||'').slice(0,10)} ${s.title || '새 일정'}`, body: `${formatTime(s.startTime)} · 인도자: ${s.leader || '미정'}`, ts: parseTimestamp(s.createdAt || s.updatedAt || s.date), targetTab: 'schedules', targetDate: String(s.date||'').slice(0,10) }));
+    (db.notices || []).forEach(n => {
+      const att = splitAttachmentsFromContent(n.content);
+      items.push({
+        key: 'NOTICE_' + n.id,
+        id: String(n.id),
+        type: 'NOTICE',
+        cmtType: 'NOTICE',
+        icon: '📢',
+        label: '공지',
+        title: n.title || '새 공지',
+        meta: `${n.author || ''} · ${String(n.createdAt || '').slice(0, 10)}`,
+        body: att.text || '',
+        photoUrl: att.photoUrl || '',
+        files: att.files || [],
+        ts: parseTimestamp(n.createdAt || n.updatedAt),
+        targetTab: 'notices',
+        targetDate: ''
+      });
+    });
+    if (hasRole('LEADER')) {
+      (db.schedules || []).forEach(s => {
+        const att = splitAttachmentsFromContent(s.content);
+        const st = formatYMD(s.date);
+        const ed = formatYMD(s.endDate) || st;
+        const dateRange = (ed && ed !== st) ? `${st} ~ ${ed}` : st;
+        items.push({
+          key: 'SCHEDULE_' + s.id,
+          id: String(s.id),
+          type: 'SCHEDULE',
+          cmtType: 'SCHEDULE',
+          icon: '📅',
+          label: '일정',
+          title: `${st} ${s.title || '새 일정'}`,
+          meta: `${dateRange} ${formatTime(s.startTime)} · 인도자: ${s.leader || '미정'}`,
+          body: att.text || (s.handoverNote ? `전달사항: ${s.handoverNote}` : ''),
+          photoUrl: att.photoUrl || '',
+          files: att.files || [],
+          ts: parseTimestamp(s.createdAt || s.updatedAt || s.date),
+          targetTab: 'schedules',
+          targetDate: st
+        });
+      });
+    }
     const visibleDeptIds = new Set(getVisibleDepartments().map(d => d.id));
-    (db.deptItems || []).forEach(d => { if (!d.deptId || visibleDeptIds.has(d.deptId)) items.push({ type: 'DEPT', icon: '📋', label: '부서', title: `[${d.department || '부서'}] ${d.title || '새 보고'}`, body: `${d.author || ''} · ${splitPhotoFromContent(d.content).text}`, ts: parseTimestamp(d.createdAt || d.updatedAt), targetTab: 'dept', targetDate: d.deptId || '' }); });
-    items.sort((a, b) => b.ts - a.ts); return items.slice(0, 50);
+    (db.deptItems || []).forEach(d => {
+      if (!d.deptId || visibleDeptIds.has(d.deptId)) {
+        const att = splitAttachmentsFromContent(d.content);
+        items.push({
+          key: 'DEPT_' + d.id,
+          id: String(d.id),
+          type: 'DEPT',
+          cmtType: 'DEPT_ITEM',
+          icon: '📋',
+          label: '부서',
+          title: `[${d.department || '부서'}] ${d.title || '새 보고'}`,
+          meta: `${d.author || ''} · ${d.type || '보고'}`,
+          body: att.text || '',
+          photoUrl: att.photoUrl || '',
+          files: att.files || [],
+          ts: parseTimestamp(d.createdAt || d.updatedAt),
+          targetTab: 'dept',
+          targetDate: d.deptId || ''
+        });
+      }
+    });
+    items.sort((a, b) => b.ts - a.ts);
+    return items.slice(0, 60);
   }
-  function updateInboxBadge() { const badge = document.getElementById('inbox-badge'); if (!badge || !currentUser) return; const c = buildInboxItems().filter(i => i.ts > getLastInboxRead()).length; badge.textContent = c > 99 ? '99+' : String(c); badge.style.display = c > 0 ? 'inline-flex' : 'none'; }
-  function openInboxModal() { currentInboxLastRead = getLastInboxRead(); inboxFilter = 'ALL'; localStorage.setItem(getInboxStorageKey(), String(Date.now())); updateInboxBadge(); renderInboxModalContent(); }
+
+  function updateInboxBadge() {
+    const badge = document.getElementById('inbox-badge');
+    if (!badge || !currentUser) return;
+    const doneMap = loadInboxDoneMap();
+    const c = buildInboxItems().filter(i => !doneMap[i.key]).length;
+    badge.textContent = c > 99 ? '99+' : String(c);
+    badge.style.display = c > 0 ? 'inline-flex' : 'none';
+  }
+
+  function openInboxModal() {
+    const doneMap = loadInboxDoneMap();
+    const hasUnresolved = buildInboxItems().some(i => !doneMap[i.key]);
+    inboxFilter = hasUnresolved ? 'UNRESOLVED' : 'ALL';
+    inboxExpandedKey = '';
+    renderInboxModalContent();
+  }
   function setInboxFilter(f) { inboxFilter = f; renderInboxModalContent(); }
-  function renderInboxModalContent() {
-    const allItems = buildInboxItems(), filtered = inboxFilter === 'ALL' ? allItems : allItems.filter(x => x.type === inboxFilter);
-    const filterBtns = [{ id: 'ALL', label: '전체' }, { id: 'NOTICE', label: '📢 공지' }, { id: 'SCHEDULE', label: '📅 일정' }, { id: 'DEPT', label: '📋 부서' }].map(b => `<button class="btn btn-sm ${inboxFilter === b.id ? 'btn-primary' : 'btn-outline'}" onclick="setInboxFilter('${b.id}')">${b.label}</button>`).join('');
-    openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h3 style="margin:0;">📬 알림함</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button></div><div class="inbox-filters">${filterBtns}</div><div class="inbox-list">${filtered.map(item => `<button class="inbox-item ${item.ts > currentInboxLastRead ? 'unread' : ''}" onclick="goToInboxItem('${item.targetTab}','${esc(item.targetDate)}')"><div class="inbox-top"><span class="inbox-title">${item.icon} ${esc(item.title)}</span><span class="inbox-time">${esc(formatShortTime(item.ts))}</span></div><div class="inbox-body">${esc(item.body)}</div></button>`).join('')}</div>`);
+
+  async function postInboxComment(cmtType, targetId, inputId, itemKey) {
+    const el = document.getElementById(inputId);
+    const text = el ? el.value.trim() : '';
+    if (!text) return toast('답변 내용을 입력해 주세요.');
+    const res = await apiCall('addComment', { targetType: cmtType, targetId, text });
+    if (res) {
+      if (el) el.value = '';
+      if (!db.comments) db.comments = [];
+      db.comments.push({
+        id: res.id || ('CMT_' + Date.now()),
+        targetType: cmtType,
+        targetId: targetId,
+        author: currentUser.name,
+        authorEmail: currentUser.email,
+        text: text,
+        createdAt: new Date().toISOString()
+      });
+      toast('💬 답변이 등록되었습니다.');
+      renderInboxModalContent();
+    }
   }
+
+  function renderInboxModalContent() {
+    const allItems = buildInboxItems();
+    const doneMap = loadInboxDoneMap();
+    const unresolvedCnt = allItems.filter(x => !doneMap[x.key]).length;
+    const filtered = inboxFilter === 'UNRESOLVED'
+      ? allItems.filter(x => !doneMap[x.key])
+      : (inboxFilter === 'ALL' ? allItems : allItems.filter(x => x.type === inboxFilter));
+
+    const filterBtns = [
+      { id: 'UNRESOLVED', label: `미확인·미처리 (${unresolvedCnt})` },
+      { id: 'ALL', label: '전체' },
+      { id: 'NOTICE', label: '📢 공지' },
+      { id: 'SCHEDULE', label: '📅 일정' },
+      { id: 'DEPT', label: '📋 부서' }
+    ].map(b => `<button type="button" class="btn btn-sm ${inboxFilter === b.id ? 'btn-primary' : 'btn-outline'}" onclick="setInboxFilter('${b.id}')">${b.label}</button>`).join('');
+
+    const listHtml = filtered.length === 0
+      ? `<div style="text-align:center;color:var(--muted);padding:28px 12px;font-size:13px;">표시할 알림이 없습니다.</div>`
+      : filtered.map(item => {
+          const isDone = !!doneMap[item.key];
+          const isOpen = (inboxExpandedKey === item.key);
+          const hasAttach = !!(item.photoUrl || (item.files && item.files.length > 0));
+          const cmts = (db.comments || []).filter(c => c.targetType === item.cmtType && String(c.targetId) === String(item.id));
+          const inputId = `cmt-inbox-${item.key}`;
+          return `
+            <div class="inbox-item ${isDone ? '' : 'unread'}" style="cursor:default;padding:12px;">
+              <div onclick="toggleInboxExpand('${esc(item.key)}')" style="cursor:pointer;">
+                <div class="inbox-top">
+                  <span class="inbox-title">${item.icon} ${esc(item.title)} ${hasAttach ? '<span class="badge badge-gray" style="margin-left:3px;">📎 첨부</span>' : ''}${cmts.length ? `<span class="badge badge-blue" style="margin-left:3px;">💬 ${cmts.length}</span>` : ''}</span>
+                  <span class="inbox-time">${esc(formatShortTime(item.ts))}</span>
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);margin-bottom:3px;">${esc(item.meta)}</div>
+                ${!isOpen ? `<div class="inbox-body">${esc(item.body || '눌러서 본문과 첨부 확인 · 바로 답변')}</div>` : ''}
+              </div>
+              ${isOpen ? `
+                <div style="margin-top:8px;padding-top:10px;border-top:1px dashed var(--border);">
+                  <div style="font-size:13.5px;color:var(--text);white-space:pre-wrap;line-height:1.5;">${esc(item.body || '(본문 없음)')}</div>
+                  ${renderPostPhotoHtml(item.photoUrl)}
+                  ${renderPostFilesHtml(item.files)}
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+                    <button type="button" class="btn ${isDone ? 'btn-outline' : 'btn-success'} btn-sm" onclick="toggleInboxItemDone('${esc(item.key)}', event)">${isDone ? '↩ 미확인으로 되돌리기' : '✅ 확인·처리 완료'}</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="goToInboxItem('${item.targetTab}','${esc(item.targetDate)}')">↗ 원문 화면으로 이동</button>
+                  </div>
+                  <div class="comment-box" style="margin-top:10px;">
+                    ${cmts.map(c => `<div class="comment-item"><div class="meta"><strong>${esc(c.author)}</strong> · ${String(c.createdAt || '').slice(5, 16).replace('T', ' ')}</div>${esc(c.text)}</div>`).join('')}
+                    <div class="comment-form">
+                      <input id="${inputId}" placeholder="여기서 바로 답변·결정 남기기" />
+                      <button type="button" class="btn btn-primary btn-sm" onclick="postInboxComment('${item.cmtType}','${esc(item.id)}','${inputId}','${esc(item.key)}')">등록</button>
+                    </div>
+                  </div>
+                </div>
+              ` : `
+                <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:6px;">
+                  <button type="button" class="btn ${isDone ? 'btn-outline' : 'btn-success'} btn-sm" onclick="toggleInboxItemDone('${esc(item.key)}', event)">${isDone ? '↩ 되돌리기' : '✅ 확인·처리 완료'}</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="toggleInboxExpand('${esc(item.key)}')">열기 ▾</button>
+                </div>
+              `}
+            </div>
+          `;
+        }).join('');
+
+    openModal(`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">📬 알림함 (즉시 확인·답변)</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button>
+      </div>
+      <div class="inbox-filters">${filterBtns}</div>
+      <div class="inbox-list" style="max-height:68vh;">${listHtml}</div>
+    `, { wide: true });
+  }
+
   function goToInboxItem(targetTab, targetDate) {
     closeModal();
     if (targetTab === 'schedules' && targetDate && /^\d{4}-\d{2}-\d{2}$/.test(targetDate)) { selectedDate = targetDate; const p = targetDate.split('-'); calYear = Number(p[0]); calMonth = Number(p[1]) - 1; calPickerOpen = false; }
