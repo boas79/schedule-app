@@ -479,6 +479,22 @@
     #toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-80px); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 100; transition: 0.25s; opacity: 0; }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     #loader { display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.65); z-index: 90; align-items: center; justify-content: center; font-weight: 700; color: var(--primary); }
+
+    /* Mobile Header & Badge Stability Patch (v6) */
+    .top-header { gap: 8px; }
+    .top-header h2 { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { flex-shrink: 0; }
+    .header-actions .btn-sm { flex-shrink: 0; position: relative; white-space: nowrap; }
+    #inbox-btn .inbox-badge { position: static; margin-left: 3px; min-width: 17px; height: 17px; font-size: 10px; line-height: 1; }
+    .badge { white-space: nowrap; }
+    .admin-dept-table th, .admin-dept-table td { vertical-align: middle; }
+    .admin-dept-name-cell { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; }
+    .admin-dept-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+    .admin-action-cell { white-space: nowrap; }
+    .admin-action-cell .btn-sm { margin-right: 4px; }
+    .admin-action-cell .btn-sm:last-child { margin-right: 0; }
+    .history-table th, .history-table td { white-space: nowrap; }
+    .history-table td.history-target-col { white-space: normal; min-width: 180px; max-width: 340px; }
   </style>
 </head>
 <body>
@@ -539,6 +555,7 @@
   let dirDeptFilter = 'ALL';
   let dirSearch = '';
   let showDeletedContacts = false;
+  let showHistoryLog = false;
   let selectedDeptId = '';
   let deptTypeFilter = 'ALL';
   let hideCompletedDept = false;
@@ -1666,6 +1683,7 @@
   async function confirmDeleteContact(id) { const res = await apiCall('softDelete', { sheetName: 'Contacts', id }); if (res) { closeModal(); toast('연락처가 삭제되었습니다.'); refreshAll(); } }
   async function restoreDeletedContact(id) { const res = await apiCall('restoreContact', { id }); if (res) { toast('연락처가 복원되었습니다.'); refreshAll(); } }
   function toggleShowDeletedContacts() { showDeletedContacts = !showDeletedContacts; renderCurrentTab(); }
+  function toggleShowHistoryLog() { showHistoryLog = !showHistoryLog; renderCurrentTab(); }
   function formatHistoryTarget(h) {
     const base = `${h.targetSheet || ''} (${h.targetId || ''})`; if (!h.snapshotJson) return esc(base);
     try { const s = typeof h.snapshotJson === 'string' ? JSON.parse(h.snapshotJson) : h.snapshotJson; if (s && h.targetSheet === 'Contacts') return esc(`[${s.department || '전체 공통'}] ${s.name || ''}${s.phone ? ' · ' + (formatKRPhone(s.phone) || s.phone) : ''}`); if (s && s.title) return esc(`${h.targetSheet} · ${s.title}`); if (s && s.name && h.targetSheet === 'Holidays') return esc(`휴일 · ${formatYMD(s.date)} ${s.name}`); } catch (e) {} return esc(base);
@@ -1676,15 +1694,15 @@
     const depts = (db.departments || []).filter(d => !(d.deleted === true || d.deleted === 'TRUE')), deptNameMap = {}; depts.forEach(d => { deptNameMap[d.id] = d.name; });
     root.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><strong>📂 부서(메뉴) 관리 · 관리자 전용 설정</strong><button class="btn btn-primary btn-sm" onclick="openDepartmentModal()">+ 새 부서 추가</button></div>
-      <div class="card table-wrap">${depts.length === 0 ? '<p style="color:var(--muted);text-align:center;padding:18px;">등록된 부서가 없습니다.</p>' : `<table><thead><tr><th>부서명</th><th>설명</th><th>공개 설정</th><th>관리</th></tr></thead><tbody>${depts.map(d => { const theme = getDeptTheme(d.color), isPrivate = d.adminOnly === true || d.adminOnly === 'TRUE'; return `<tr><td><span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;"><span style="width:10px;height:10px;border-radius:50%;background:${theme.accent};display:inline-block;"></span>${esc(d.icon || '📋')} ${esc(d.name)}</span></td><td style="color:var(--muted);">${esc(d.description || '-')}</td><td>${isPrivate ? '<span class="badge badge-red">🔒 관리자 전용</span>' : '<span class="badge badge-green">권한자 공개</span>'}</td><td><button class="btn btn-outline btn-sm" onclick="openDepartmentModal('${esc(d.id)}')">수정</button><button class="btn btn-danger btn-sm" onclick="deleteItem('Departments','${esc(d.id)}')">삭제</button></td></tr>`; }).join('')}</tbody></table>`}</div>
+      <div class="card table-wrap">${depts.length === 0 ? '<p style="color:var(--muted);text-align:center;padding:18px;">등록된 부서가 없습니다.</p>' : `<table class="admin-dept-table"><thead><tr><th>부서명</th><th>설명</th><th>공개 설정</th><th>관리</th></tr></thead><tbody>${depts.map(d => { const theme = getDeptTheme(d.color), isPrivate = d.adminOnly === true || d.adminOnly === 'TRUE'; return `<tr><td><span class="admin-dept-name-cell"><span class="admin-dept-dot" style="background:${theme.accent};"></span>${esc(d.icon || '📋')} ${esc(d.name)}</span></td><td style="color:var(--muted);min-width:120px;">${esc(d.description || '-')}</td><td>${isPrivate ? '<span class="badge badge-red">🔒 관리자 전용</span>' : '<span class="badge badge-green">권한자 공개</span>'}</td><td class="admin-action-cell"><button class="btn btn-outline btn-sm" onclick="openDepartmentModal('${esc(d.id)}')">수정</button><button class="btn btn-danger btn-sm" onclick="deleteItem('Departments','${esc(d.id)}')">삭제</button></td></tr>`; }).join('')}</tbody></table>`}</div>
       <div class="hol-toolbar"><strong>🗓️ 공휴일 · 선거일 · 임시휴일 관리</strong><div class="hol-actions"><button class="btn btn-outline btn-sm" onclick="syncHolidaysNow()">🔄 최신 공휴일 자동 동기화</button><button class="btn btn-primary btn-sm" onclick="openHolidayModal()">+ 휴일/선거일 추가</button></div></div>
       <div class="card"><div class="table-wrap hol-table-scroll"><table><thead><tr><th>날짜</th><th>휴일/행사명</th><th>구분</th><th>출처</th><th>관리</th></tr></thead><tbody>${(db.holidays || []).filter(h => !(h.isDeleted === true || h.isDeleted === 'TRUE')).sort((a, b) => formatYMD(a.date).localeCompare(formatYMD(b.date))).map(h => `<tr><td><strong>${esc(formatYMD(h.date))}</strong></td><td>${esc(h.name)}</td><td>${h.type === 'SPECIAL' ? '<span class="badge badge-amber">참고 특수일</span>' : '<span class="badge badge-red">공휴일</span>'}</td><td>${h.source === 'AUTO_GCAL' ? '구글 자동' : '직접 등록'}</td><td><button class="btn btn-outline btn-sm" onclick="openHolidayModal('${esc(h.id)}')">수정</button><button class="btn btn-danger btn-sm" onclick="deleteItem('Holidays','${esc(h.id)}')">삭제</button></td></tr>`).join('')}</tbody></table></div></div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;"><strong>👥 구성원 승인 · 메뉴 권한 · 차단 관리</strong><button class="btn btn-primary btn-sm" onclick="openMemberModal()">+ 구성원 추가</button></div>
       <div class="card table-wrap"><table><thead><tr><th>이름</th><th>구글 이메일</th><th>역할</th><th>열람 가능 부서</th><th>상태</th><th>만료일</th><th>관리</th></tr></thead><tbody>${db.members.map(m => { const allowed = parseList(m.allowedDepts), isAdm = String(m.roles || '').includes('ADMIN'), deptLabels = isAdm ? '<span class="badge badge-blue">전체 (관리자)</span>' : (allowed.length ? allowed.map(id => `<span class="badge badge-gray" style="margin:1px;">${esc(deptNameMap[id] || id)}</span>`).join('') : '<span style="color:var(--muted);font-size:12px;">없음</span>'); return `<tr><td><strong>${esc(m.name)}</strong></td><td>${esc(m.email)}</td><td>${esc(m.roles)}</td><td>${deptLabels}</td><td><span class="badge ${m.status==='ACTIVE'?'badge-green':'badge-red'}">${m.status==='ACTIVE'?'사용중':'차단/만료'}</span></td><td>${esc(String(m.expiryDate||'').slice(0,10))}</td><td><button class="btn btn-outline btn-sm" onclick="openMemberModal('${esc(m.email)}')">권한/수정</button>${m.status==='ACTIVE' && m.email !== currentUser.email ? `<button class="btn btn-danger btn-sm" onclick="revokeMember('${esc(m.email)}')">차단</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0 12px;"><strong>🗑️ 삭제된 연락처 복원 관리 <span class="badge ${(db.deletedContacts||[]).length > 0 ? 'badge-red' : 'badge-gray'}">${(db.deletedContacts||[]).length}건</span></strong><button type="button" class="btn btn-outline btn-sm" onclick="toggleShowDeletedContacts()">${showDeletedContacts ? '목록 접기' : '삭제된 연락처 보기'}</button></div>
       ${showDeletedContacts ? `<div class="card table-wrap">${(db.deletedContacts || []).length === 0 ? '<p style="color:var(--muted);text-align:center;padding:18px;">삭제된 연락처가 없습니다.</p>' : `<table><thead><tr><th>부서</th><th>이름/직책</th><th>전화번호</th><th>삭제자/일시</th><th>복원</th></tr></thead><tbody>${(db.deletedContacts || []).map(dc => `<tr><td>${esc(dc.department || '전체 공통')}</td><td><strong>${esc(dc.name)}</strong></td><td>${esc(formatKRPhone(dc.phone || '') || dc.phone || '-')}</td><td>${esc(dc.updatedBy || '')} · ${String(dc.updatedAt || '').slice(0, 16).replace('T', ' ')}</td><td><button type="button" class="btn btn-success btn-sm" onclick="restoreDeletedContact('${esc(dc.id)}')">복원</button></td></tr>`).join('')}</tbody></table>`}</div>` : ''}
-      <strong style="display:block;margin:20px 0 10px;">최근 변경 이력 (감사 로그)</strong>
-      <div class="card table-wrap"><table><thead><tr><th>일시</th><th>작업자</th><th>작업</th><th>상세 대상</th></tr></thead><tbody>${(db.history || []).slice(0, 20).map(h => `<tr><td style="white-space:nowrap;">${String(h.timestamp||'').slice(0,16).replace('T',' ')}</td><td>${esc(h.actorName)}</td><td><span class="badge ${String(h.action||'').includes('DELETE')?'badge-red':(String(h.action||'').includes('RESTORE')?'badge-green':'badge-gray')}">${esc(h.action)}</span></td><td>${formatHistoryTarget(h)}</td></tr>`).join('')}</tbody></table></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0 12px;"><strong>🕒 최근 변경 이력 (감사 로그) <span class="badge badge-gray">최근 ${Math.min((db.history || []).length, 20)}건</span></strong><button type="button" class="btn btn-outline btn-sm" onclick="toggleShowHistoryLog()">${showHistoryLog ? '로그 접기' : '로그 보기'}</button></div>
+      ${showHistoryLog ? `<div class="card table-wrap"><table class="history-table"><thead><tr><th>일시</th><th>작업자</th><th>작업</th><th>상세 대상</th></tr></thead><tbody>${(db.history || []).slice(0, 20).map(h => `<tr><td>${String(h.timestamp||'').slice(0,16).replace('T',' ')}</td><td>${esc(h.actorName)}</td><td><span class="badge ${String(h.action||'').includes('DELETE')?'badge-red':(String(h.action||'').includes('RESTORE')?'badge-green':'badge-gray')}">${esc(h.action)}</span></td><td class="history-target-col">${formatHistoryTarget(h)}</td></tr>`).join('')}</tbody></table></div>` : ''}
     `;
   }
   let selectedColorKey = 'blue';
