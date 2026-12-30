@@ -271,7 +271,7 @@
     .cal-month-dot { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
     .cal-month-btn.active .cal-month-dot { background: #fff; }
     .cal-picker-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 11.5px; color: var(--muted); }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px 0; text-align: center; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px 0; text-align: center; touch-action: pan-y; }
     .cal-dow { font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 5px 0 6px; }
     .cal-dow.sun { color: var(--danger); }
     .cal-dow.sat { color: var(--primary); }
@@ -1289,7 +1289,8 @@
       return `<div class="card" style="${dTheme ? 'border-left:4px solid ' + dTheme.accent + ';' : ''}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div><div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">${s.department ? `<span class="badge" style="background:${dTheme ? dTheme.soft : '#eff6ff'};color:${dTheme ? dTheme.accent : '#2563eb'};">${esc(s.department)}</span>` : '<span class="badge badge-gray">전체 공통</span>'}<span class="badge badge-blue">${esc(formatTime(s.startTime))}${s.endTime ? ' ~ ' + esc(formatTime(s.endTime)) : ''}</span>${isMultiDay ? `<span class="badge badge-violet">📆 ${st.slice(5)} ~ ${ed.slice(5)}</span>` : ''}${alertMin > 0 ? `<span class="badge badge-amber">⏰ ${alertMin >= 60 ? (alertMin/60)+'시간' : alertMin+'분'} 전 알림</span>` : ''}</div><h3 style="font-size:16px;margin-top:6px;">${esc(s.title)}</h3></div><div style="display:flex;gap:4px;"><button class="btn btn-outline btn-sm" onclick="openScheduleModal('${s.id}')">수정</button><button class="btn btn-danger btn-sm" onclick="deleteItem('Schedules','${s.id}')">삭제</button></div></div><p style="font-size:13px;color:var(--muted);margin:8px 0;white-space:pre-wrap;">${esc(att.text)}</p>${renderPostPhotoHtml(att.photoUrl)}${renderPostFilesHtml(att.files)}<div style="font-size:13px;margin-bottom:8px;"><strong>담당/인도자:</strong> ${esc(s.leader || '미정')} &nbsp;|&nbsp; <strong>참여(${apps.length}/${esc(s.capacity || '-')}):</strong> ${apps.length ? esc(apps.join(', ')) : '없음'}</div>${s.handoverNote ? `<div style="background:var(--warning-light);padding:8px 10px;border-radius:8px;font-size:12px;margin-bottom:8px;"><strong>다음날 전달사항:</strong> ${esc(s.handoverNote)}</div>` : ''}<button class="btn ${joined ? 'btn-outline' : 'btn-primary'} btn-sm" onclick="toggleJoin('${s.id}')">${joined ? '참여 취소' : '✋ 참여 신청'}</button><div class="comment-box">${cmts.map(c => `<div class="comment-item"><div class="meta"><strong>${esc(c.author)}</strong> · ${String(c.createdAt||'').slice(5,16).replace('T',' ')}</div>${esc(c.text)}</div>`).join('')}<div class="comment-form"><input id="cmt-sch-${s.id}" placeholder="댓글 입력 (예: 확인했습니다)" /><button class="btn btn-outline btn-sm" onclick="postComment('SCHEDULE','${s.id}','cmt-sch-${s.id}')">등록</button></div></div></div>`;
     }).join('') + buildUpcomingListHtml(upcomingAll.slice(0, 3), deptColorMap, '⏭️ 다음 예정 일정');
     const dateHolBadges = [...selectedHolInfo.holidayNames.map(nm => `<span class="badge badge-red">${esc(nm)}</span>`), ...selectedHolInfo.specialNames.map(nm => `<span class="badge badge-amber">${esc(nm)}</span>`)].join(' ');
-    root.innerHTML = `${mobileFilterBar}<div class="sch-filter-bar">${filterButtons}</div><div class="pc-grid-2"><div class="card"><div class="cal-header"><div class="cal-header-left"><button class="btn btn-outline btn-sm" onclick="moveMonth(-1)">◀</button></div><button type="button" class="cal-header-title ${calPickerOpen ? 'open' : ''}" onclick="toggleCalPicker()"><span>${calYear}년 ${calMonth + 1}월</span><span class="cal-caret">${calPickerOpen ? '▴' : '▾'}</span></button><div class="cal-header-right"><button class="btn btn-outline btn-sm" onclick="goToToday()">오늘</button><button class="btn btn-outline btn-sm" onclick="moveMonth(1)">▶</button></div></div>${calPickerOpen ? buildCalPickerHtml(filteredAll) : `<div class="cal-grid">${daysHtml}</div>${monthHolsHtml}`}</div><div>${handoverHtml}<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;"><div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;"><strong>${selectedDate} 일정</strong>${dateHolBadges}</div><button class="btn btn-primary btn-sm" onclick="openScheduleModal()">+ 일정 추가</button></div>${listHtml}</div></div>`;
+    root.innerHTML = `${mobileFilterBar}<div class="sch-filter-bar">${filterButtons}</div><div class="pc-grid-2"><div class="card" id="cal-swipe-card"><div class="cal-header"><div class="cal-header-left"><button class="btn btn-outline btn-sm" onclick="moveMonth(-1)">◀</button></div><button type="button" class="cal-header-title ${calPickerOpen ? 'open' : ''}" onclick="toggleCalPicker()"><span>${calYear}년 ${calMonth + 1}월</span><span class="cal-caret">${calPickerOpen ? '▴' : '▾'}</span></button><div class="cal-header-right"><button class="btn btn-outline btn-sm" onclick="goToToday()">오늘</button><button class="btn btn-outline btn-sm" onclick="moveMonth(1)">▶</button></div></div>${calPickerOpen ? buildCalPickerHtml(filteredAll) : `<div class="cal-grid">${daysHtml}</div>${monthHolsHtml}`}</div><div>${handoverHtml}<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;"><div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;"><strong>${selectedDate} 일정</strong>${dateHolBadges}</div><button class="btn btn-primary btn-sm" onclick="openScheduleModal()">+ 일정 추가</button></div>${listHtml}</div></div>`;
+      attachCalendarSwipe(document.getElementById('cal-swipe-card'));
   }
   function buildCalPickerHtml(filteredAll) {
     const now = new Date(), realY = now.getFullYear(), realM = now.getMonth(), minY = Math.min(realY - 3, calPickerYear, 2024), maxY = Math.max(realY + 5, calPickerYear, 2035);
@@ -1307,6 +1308,44 @@
   function pickCalYearMonth(year, monthIdx) { calYear = year; calMonth = monthIdx; calPickerOpen = false; renderCurrentTab(); }
   function selectDate(ymd) { selectedDate = ymd; renderCurrentTab(); }
   function goToToday() { const now = new Date(); calYear = now.getFullYear(); calMonth = now.getMonth(); calPickerOpen = false; selectedDate = toYMD(now); renderCurrentTab(); }
+  let calSwipeSuppressClickUntil = 0;
+  function attachCalendarSwipe(el) {
+    if (!el || el.dataset.swipeBound === '1') return;
+    el.dataset.swipeBound = '1';
+    let startX = 0, startY = 0, tracking = false;
+
+    el.addEventListener('touchstart', (e) => {
+      if (calPickerOpen || !e.touches || e.touches.length !== 1) {
+        tracking = false;
+        return;
+      }
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+
+    el.addEventListener('touchend', (e) => {
+      if (!tracking || calPickerOpen || !e.changedTouches || !e.changedTouches.length) {
+        tracking = false;
+        return;
+      }
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        calSwipeSuppressClickUntil = Date.now() + 320;
+        moveMonth(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    el.addEventListener('click', (e) => {
+      if (Date.now() < calSwipeSuppressClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  }
+
   function moveMonth(delta) { calMonth += delta; if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } calPickerOpen = false; renderCurrentTab(); }
   function openScheduleModal(id = '') {
     const visibleDepts = getVisibleDepartments(), s = id ? db.schedules.find(x => x.id === id) : { date: selectedDate, endDate: selectedDate, startTime: '09:30', endTime: '11:30', deptId: '', department: '', leader: currentUser.name, capacity: 10, alertMinutes: 30 };
